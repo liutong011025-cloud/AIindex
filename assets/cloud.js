@@ -1,7 +1,8 @@
 (() => {
   'use strict';
 
-  const draftsKey = 'fieldnotes.talent.drafts.v3';
+  const draftsKey = 'fieldnotes.talent.drafts.v4';
+  const openDraftsKey = 'fieldnotes.talent.drafts.v3';
   const privateDraftsKey = 'fieldnotes.talent.drafts.v2';
   const previousKey = 'fieldnotes.talent.records.v1';
   const maxBytes = 3.5 * 1024 * 1024;
@@ -14,7 +15,7 @@
       if (!Array.isArray(list)) throw new Error(draftError);
       return list;
     }
-    const previous = JSON.parse(localStorage.getItem(privateDraftsKey) ?? localStorage.getItem(previousKey) ?? '[]');
+    const previous = JSON.parse(localStorage.getItem(openDraftsKey) ?? localStorage.getItem(privateDraftsKey) ?? localStorage.getItem(previousKey) ?? '[]');
     if (!Array.isArray(previous)) throw new Error(draftError);
     // Both drafts and "submitted" rows from the local-only version stayed on this device.
     // Renewal of consent is required before sending either to the new database.

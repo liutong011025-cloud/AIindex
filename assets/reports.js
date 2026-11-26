@@ -203,7 +203,7 @@
   ];
 
   function exportForm() {
-    return '<div class="rv-export"><p class="rv-download-note">本頁匯出已同意向本站訪客開放的紀錄，包含聯絡資料及補充材料。主辦方在本站以外發布案例摘要的授權另列。</p><p class="rv-sub">匯出範圍 · 所有已提交紀錄</p>' +
+    return '<div class="rv-export"><p class="rv-download-note">匯出內容可包含個人聯絡資料及補充材料，請妥善保管下載的檔案。主辦方在本站以外發布案例摘要的授權另列。</p><p class="rv-sub">匯出範圍 · 所有已提交紀錄</p>' +
       
       formats.map(([key,name,desc],i) => '<label class="rv-fmt"><input type="radio" name="rv-format" value="' + key + '"' + (i===0 ? ' checked' : '') + '><span><strong>' + name + '</strong><small>' + desc + '</small></span></label>').join('') +
       '<div class="rv-footer"><span class="rv-download-note" data-size aria-live="polite"></span><button type="button" class="rv-main" data-download>' + icon('download',16) + '下載檔案</button></div></div>';
@@ -218,7 +218,7 @@
   function csv(records,format) {
     let headers, rows;
     if (format === 'people') {
-      headers = ['人才編號','狀態','姓名','公司','職位','聯絡方式','語言','主行業','副行業','細分領域','工作年資','AI 工作年資','同意本站公開入庫','研討會意願','站外發布案例摘要授權','案例數','痛點數','建立時間','更新時間'];
+      headers = ['人才編號','狀態','姓名','公司','職位','聯絡方式','語言','主行業','副行業','細分領域','工作年資','AI 工作年資','同意入庫','研討會意願','站外發布案例摘要授權','案例數','痛點數','建立時間','更新時間'];
       rows = records.map(p => [p.id,statusText(p),p.name,p.company,p.job,p.contact,list(p.languages).join('、'),p.industry,p.secondaryIndustry,p.specialty,p.years,p.aiYears,permission(p.consents?.storage),permission(p.consents?.seminar),permission(p.consents?.public),list(p.cases).length,list(p.pains).length,p.createdAt,p.updatedAt]);
     } else if (format === 'cases') {
       headers = ['案例編號','人才編號','狀態','姓名','主行業','案例名稱','經營環節','場景','痛點','工作流','指標','實施前','實施後','單位','工具及來源','效果','剩餘問題','改造適配','自研產品化','下一步','角色與貢獻','補充材料名稱'];
@@ -241,9 +241,12 @@
       download.disabled = !(format() === 'cases' ? cases.length : format() === 'pains' ? pains.length : records.length);
     };
     container.querySelectorAll('input,select').forEach(el => el.onchange=size);
-    download.onclick = () => {
+    download.onclick = async () => {
+      download.disabled=true;
+      if(!await app().checkAccess()||!download.isConnected)return;
+      size();
       const records=selected(), type=format(), json=type==='json', now=new Date();
-      const payload = json ? JSON.stringify({schemaVersion:1,exportedAt:now.toISOString(),scope:'submitted',usage:'本站開放查閱及匯出',records},null,2) : csv(records,type);
+      const payload = json ? JSON.stringify({schemaVersion:1,exportedAt:now.toISOString(),scope:'submitted',usage:'持碼查閱及匯出',records},null,2) : csv(records,type);
       const objectURL=URL.createObjectURL(new Blob([payload],{type:json?'application/json;charset=utf-8':'text/csv;charset=utf-8'}));
       const anchor=document.createElement('a');
       anchor.download='AI人才庫-' + ({json:'完整資料',people:'人才清單',cases:'實踐案例',pains:'未解決痛點'}[type]) + '-' + now.toISOString().slice(0,10) + (json?'.json':'.csv');

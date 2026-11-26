@@ -25,21 +25,32 @@ const paths={
 const icon=(name,size=18)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.book)+'</svg>';
 const pages = {home:'人才資料採集', admin:'工作台總覽', people:'人才名錄',cases:'最佳實踐',pains:'未解決痛點',report:'行業報告',export:'資料匯出'};
 const cloud=window.FieldnotesCloud;
-let dataset=[], drafts=[], storageError='', view='admin', search='', industry='';
-let timer,restoreFocus,observer,listState='unloaded',listError='',listVersion=0,receipt=null,openNewForm=false;
+let dataset=[], drafts=[], storageError='', view='home', search='', industry='';
+let timer,restoreFocus,observer,adminState='unchecked',adminError='',sessionVersion=0,receipt=null,openNewForm=false;
 function refreshDrafts(){
   try{drafts=cloud.readDrafts();storageError='';}
   catch{storageError='無法讀取本機草稿。你仍可填寫並提交，請在完成前保留此視窗。';}
 }
-function invalidateList(){
-  listVersion++;dataset=[];listState='unloaded';listError='';
+function forgetAdmin(){
+  sessionVersion++;
+  dataset=[];adminState='unchecked';adminError='';search='';industry='';
+  if($('modal').open && !$('modalBody').querySelector('.it-editor'))close();
 }
-async function loadList(){
-  const version=++listVersion;
-  listState='loading';listError='';render();
-  try{const records=await cloud.getSubmissions();if(version!==listVersion)return;
-    dataset=records;listState='ready';
-  }catch(error){if(version!==listVersion)return;listState='failed';listError=error.message||'無法連接人才庫。';}
+async function loadAdmin(){
+  const version=++sessionVersion;
+  dataset=[];adminState='loading';adminError='';render();
+  try{
+    const session=await cloud.request('/api/session');
+    if(version!==sessionVersion)return;
+    if(!session.authenticated){adminState='signedout';render();return;}
+    const records=await cloud.getSubmissions();
+    if(version!==sessionVersion)return;
+    dataset=records;adminState='ready';
+  }catch(error){
+    if(version!==sessionVersion)return;
+    adminState=error.status===401?'signedout':'failed';
+    adminError=error.message||'無法連接資料庫。';
+  }
   render();
 }
 async function save(record){
@@ -57,35 +68,56 @@ function go(name){if(!Object.hasOwn(pages,name))return;if($('modal').open&&!clos
  if(location.hash!=='#'+name)location.hash=name;else route();}
 function route(){
   const hash=location.hash.slice(1);
-  view=Object.hasOwn(pages,hash)?hash:'admin';
+  view=Object.hasOwn(pages,hash)?hash:'home';
   document.querySelector('.layout').classList.remove('nav-open');
   $('menubtn').setAttribute('aria-expanded','false');
-  if(view==='home'){invalidateList();refreshDrafts();}
-  if(view!=='home' && listState==='unloaded')loadList();
+  if(view==='home'){forgetAdmin();refreshDrafts();}
+  if(view!=='home' && adminState==='unchecked')loadAdmin();
   else render();
   window.scrollTo(0,0);
   if(view==='home'&&openNewForm){openNewForm=false;receipt=null;Intake.newRecord();}
 }
 function navigation(){
-  const group=(label,items)=>'<div class="navgroup"><div class="navlabel">'+label+'</div>'+items.map(k=>'<a class="navlink '+(k===view?'active':'')+'" href="#'+k+'" '+(k===view?'aria-current="page"':'')+'>'+icon(k==='admin'?'home':k==='export'?'download':k,18)+'<span>'+pages[k]+'</span>'+(k==='people'?'<small class="nav-count">'+dataset.length+'</small>':'')+'</a>').join('')+'</div>';
-  $('nav').innerHTML=group('人才庫',['admin','people','cases','pains'])+group('分析與輸出',['report','export'])+group('資料採集',['home']);
-  $('env-label').textContent='開放人才庫';
-  $('currentPage').textContent=pages[view];
+  const group=(label,items)=>'<div class="navgroup"><div class="navlabel">'+label+'</div>'+items.map(k=>'<a class="navlink '+(k===view?'active':'')+'" href="#'+k+'" '+(k===view?'aria-current="page"':'')+'>'+icon(k==='admin'?'lock':k==='export'?'download':k,18)+'<span>'+pages[k]+'</span>'+(k==='people'?'<small class="nav-count">'+dataset.length+'</small>':'')+'</a>').join('')+'</div>';
+  const authenticated=adminState==='ready';
+  $('nav').innerHTML=group('填寫者',['home'])+(authenticated?group('管理工作區',['admin','people','cases','pains'])+group('分析與輸出',['report','export'])+'<div class="navgroup"><button class="navlink" data-logout>'+icon('lock',16)+'鎖定工作台</button></div>':'<div class="navgroup"><div class="navlabel">管理工作區</div><a class="navlink '+(view!=='home'?'active':'')+'" href="#admin">'+icon('lock',18)+'查看與匯出</a></div>');
+  $('env-label').textContent=authenticated?'工作台已解鎖':'公開填表';
+  $('currentPage').textContent=view==='home'?pages.home:authenticated?pages[view]:'查看與匯出';
   document.title=$('currentPage').textContent+' · 實踐誌';
 }
 function visitor(){
   const rows=drafts.map(r=>'<div class="draft-row"><div><b>'+e(r.name||'未命名草稿')+'</b><small>'+e([r.industry,r.company].filter(Boolean).join(' · ')||'尚未填寫行業')+' · '+e((r.updatedAt||'').slice(0,10))+'</small></div><button class="btn" data-edit="'+e(r.id)+'">'+icon('edit',14)+'繼續填寫</button></div>').join('');
-  const confirmation=receipt?'<section class="submit-receipt" role="status"><b>人才紀錄已成功入庫</b><p>收件編號 <code>'+e(receipt.id)+'</code></p><small>'+(receipt.draftCleared?'已同意開放的紀錄可在人才名錄查看及匯出。':'雲端已收件，本機草稿未能清除。')+'</small></section>':'';
-  $('view').innerHTML=confirmation+'<section class="hero"><div class="hero-copy"><div class="hero-label"><span class="rule"></span>AI TALENT ATLAS</div><h1>人才資料採集</h1><p>分享你的 AI 實踐與待解問題。提交的聯絡資料、案例及附件將開放查閱及匯出。</p><div class="actions"><button class="btn btn-primary" data-new>'+icon('plus',16)+'新增人才紀錄</button><button class="btn btn-ghost" data-action="about">'+icon('lock',15)+'資料如何使用</button></div></div><div class="terrain" aria-hidden="true"><canvas id="terrain"></canvas></div></section>'+
-    '<section class="panel draft-panel"><div class="panel-head"><h2 class="heading">'+icon('edit',18)+'我的本機草稿</h2><span class="industry-tag">'+drafts.length+' 份</span></div>'+(rows||'<p class="empty">這個瀏覽器尚未儲存草稿。</p>')+'<div class="recent-footer">'+icon('lock',14)+'草稿保存在目前瀏覽器。提交後，任何開啟本站的人都可查看及匯出你提供的資料。</div></section>';
+  const confirmation=receipt?'<section class="submit-receipt" role="status"><b>人才紀錄已成功入庫</b><p>收件編號 <code>'+e(receipt.id)+'</code></p><small>'+(receipt.draftCleared?'紀錄已存入雲端人才庫。':'雲端已收件，本機草稿未能清除。')+'</small></section>':'';
+  $('view').innerHTML=confirmation+'<section class="hero"><div class="hero-copy"><div class="hero-label"><span class="rule"></span>AI TALENT ATLAS</div><h1>人才資料採集</h1><p>分享你在行業中應用 AI 的案例，以及仍待解決的問題。</p><div class="actions"><button class="btn btn-primary" data-new>'+icon('plus',16)+'新增人才紀錄</button><button class="btn btn-ghost" data-go="admin">'+icon('lock',15)+'查看與匯出</button></div></div><div class="terrain" aria-hidden="true"><canvas id="terrain"></canvas></div></section>'+
+    '<section class="panel draft-panel"><div class="panel-head"><h2 class="heading">'+icon('edit',18)+'我的本機草稿</h2><span class="industry-tag">'+drafts.length+' 份</span></div>'+(rows||'<p class="empty">這個瀏覽器尚未儲存草稿。</p>')+'<div class="recent-footer">'+icon('lock',14)+'草稿保存在目前瀏覽器。已提交紀錄須以存取碼解鎖才可查閱。</div></section>';
   if(storageError){const p=document.createElement('p');p.className='it-alert';p.textContent=storageError;$('view').prepend(p);}
   drawTerrain();
 }
-function listStatus(){
-  if(listState==='loading'){
-    $('view').innerHTML='<section class="panel gate" role="status">正在讀取雲端人才紀錄…</section>';return;
+function adminGate(){
+  if(adminState==='loading'){$('view').innerHTML='<section class="panel gate" role="status">正在讀取管理工作區…</section>';return;}
+  if(adminState==='failed'){
+    $('view').innerHTML='<section class="panel gate" role="alert"><h1>未能載入後台</h1><p>'+e(adminError)+'</p><button class="btn" data-refresh>重新連接</button></section>';return;
   }
-  $('view').innerHTML='<section class="panel gate" role="alert"><h1>未能載入人才紀錄</h1><p>'+e(listError)+'</p><div class="actions"><button class="btn" data-refresh>重新連接</button><button class="btn btn-primary" data-new>填寫採集表</button></div></section>';
+  $('view').innerHTML='<section class="panel gate"><div class="stat-ico tone0">'+icon('lock')+'</div><h1>查看與匯出</h1><p>輸入存取碼即可查閱人才與案例、閱讀行業報告及匯出紀錄。</p><form id="access-form"><label for="access-code">存取碼</label><input id="access-code" type="password" name="code" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" required><p class="login-error" role="alert"></p><button class="btn btn-primary" type="submit">解鎖 '+icon('arrow',15)+'</button></form></section>';
+  $('access-form').onsubmit=async ev=>{
+    ev.preventDefault();
+    const form=ev.currentTarget,input=form.elements.code,button=form.querySelector('button');
+    button.disabled=true;form.querySelector('.login-error').textContent='';
+    try{
+      const session=await cloud.request('/api/session','POST',{code:input.value});
+      if(!session.authenticated)throw new Error('未能解鎖。');
+      input.value='';
+      if(form.isConnected)await loadAdmin();
+    }catch(error){if(form.isConnected)form.querySelector('.login-error').textContent=error.message||'未能解鎖，請重試。';}
+    finally{button.disabled=false;}
+  };
+}
+async function logout(button){
+  button.disabled=true;
+  try{
+    await cloud.request('/api/session','DELETE');
+    forgetAdmin();sessionChannel?.postMessage('logout');go('home');toast('工作台已鎖定。');
+  }catch{toast('未能鎖定工作台，請檢查連線後重試。');button.disabled=false;}
 }
 const sorted=()=>[...dataset].sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)));
 const totals=(arr,field)=>arr.reduce((n,r)=>n+(r[field]||[]).length,0);
@@ -97,7 +129,7 @@ const hues=['tone0','tone1','tone3','tone2'];
 const avatar=r=>'<span class="avatar '+hues[Math.max(0,dataset.indexOf(r))%4]+'">'+e(Array.from(r.name||'？')[0])+'</span>';
 const badge=r=>'<span class="status '+(r.status==='submitted'?'submitted':'draft')+'">'+(r.status==='submitted'?'已提交':'草稿')+'</span>';
 function table(records,compact=false){
- if(!records.length)return '<p class="empty">'+(dataset.length?'沒有符合條件的人才紀錄。':'尚未收到開放分享的人才紀錄。第一筆資料提交後，即可在此查看。')+'</p>';
+ if(!records.length)return '<p class="empty">'+(dataset.length?'沒有符合條件的人才紀錄。':'尚未收到人才紀錄。第一筆資料提交後，即可在此查看。')+'</p>';
  return '<div class="table-wrap"><table class="people-table"><thead><tr><th>人才 / 職位</th><th>主行業</th><th '+(compact?'class="dash-count"':'')+'>案例數</th>'+(!compact?'<th>AI 年資</th><th>最近更新</th>':'')+'<th>狀態</th></tr></thead><tbody>'+
  records.map(r=>'<tr><td><button type="button" data-record="'+e(r.id)+'" class="person-link">'+avatar(r)+'<span><b>'+e(r.name||'未命名草稿')+'</b><small>'+e(r.job||r.company||'職位未填')+'</small></span></button></td><td><span class="industry-tag">'+e(r.industry||'未填寫')+'</span></td><td class="table-count '+(compact?'dash-count':'')+'">'+r.cases.length+'</td>'+(!compact?'<td>'+e(r.aiYears!==''&&r.aiYears!=null?r.aiYears+' 年':'—')+'</td><td class="mono">'+e((r.updatedAt||'').slice(0,10))+'</td>':'')+'<td>'+badge(r)+'</td></tr>').join('')+'</tbody></table></div>';
 }
@@ -109,7 +141,7 @@ function dashboard(){
  '<section class="stats" aria-label="已入庫資料總數">'+stats.map(([label,n,ic,pg,note],i)=>'<button class="stat" data-stat="'+pg+'"><div><span class="stat-label">'+label+'</span><strong>'+n+'</strong></div><span class="stat-ico tone'+i+'">'+icon(ic,18)+'</span><small class="stat-note">'+e(note)+'</small></button>').join('')+'</section>'+
  '<div class="dashboard-grid"><section class="panel"><div class="panel-head"><h2 class="heading">'+icon('clock',18)+'近期人才紀錄</h2><button class="text-link" data-go="people">查看全部 '+icon('arrow',15)+'</button></div>'+table(sorted().slice(0,5),true)+'<div class="recent-footer">'+icon('clock',13)+'依最近更新排列 · 顯示 '+Math.min(5,dataset.length)+' 筆</div></section>'+
  '<section class="panel industry"><div class="panel-head"><h2 class="heading">'+icon('bars',18)+'行業分布</h2><span class="industry-tag">主行業</span></div><div class="chart-body"><div class="chart-sub"><span>行業</span><span>人才數</span></div>'+ind.slice(0,5).map(([k,n],i)=>'<button class="chart-row" data-industry="'+e(k)+'"><span class="chart-label">'+e(k)+'</span><span class="chart-count">'+n+' 位</span><span class="bar-track"><i style="width:'+Math.round(100*n/(ind[0]?.[1]||1))+'%;background:'+colors[i%5]+'"></i></span></button>').join('')+(!ind.length?'<p class="empty">尚無主行業資料</p>':'')+'</div><div class="chart-footer"><span>'+icon('people',14)+'已提交紀錄</span><button class="text-link" data-go="report">開啟報告 '+icon('arrow',14)+'</button></div></section></div>'+
- '<footer class="dash-foot"><span>'+icon('database',14)+'本站開放查閱及匯出，包含提交者授權展示的聯絡資料與補充材料。</span><button data-action="about" class="text-link">資料使用說明 '+icon('chev',12)+'</button></footer>';
+ '<footer class="dash-foot"><span>'+icon('database',14)+'此區使用存取碼保護人才資料。</span><button data-action="about" class="text-link">資料使用說明 '+icon('chev',12)+'</button></footer>';
  drawTerrain();
 }
 function catalog(){
@@ -123,16 +155,16 @@ function dl(fields){return '<dl>'+fields.map(([k,v])=>'<dt>'+e(k)+'</dt><dd>'+e(
 function materials(files=[]){return files.map(m=>{if(/^data:image\/(?:png|jpeg|gif|webp);base64,[a-z0-9+/=]+$/i.test(m.url))return '<img class="material-img" src="'+e(m.url)+'" alt="'+e(m.name)+'">';if(/^https?:\/\//i.test(m.url))return '<a class="material-link" href="'+e(m.url)+'" rel="noopener noreferrer" target="_blank">'+e(m.name||m.url)+'</a>';return '<span>'+e(m.name)+'</span>';}).join(' ');}
 function openRecord(id){const r=dataset.find(v=>v.id===id);if(!r)return;
  openModal('人才詳情','<article class="detail"><div class="detail-identity">'+avatar(r)+'<div><h3>'+e(r.name||'未命名草稿')+'</h3><span class="detail-muted">'+e([r.company,r.job].filter(Boolean).join(' · '))+'</span></div><div class="actions">'+badge(r)+'</div></div>'+
- dl([['聯繫方式',r.contact],['語言',(r.languages||[]).join('、')],['主／副行業',[r.industry,r.secondaryIndustry].filter(Boolean).join(' ／ ')],['細分領域',r.specialty],['工作 / AI 年資',[r.years,r.aiYears].map(n=>n!==''&&n!=null?n+' 年':'—').join(' / ')],['授權選擇',['本站公開入庫','研討會聯絡','站外發布案例摘要'].map((l,i)=>l+' '+(r.consents?.[['storage','seminar','public'][i]]?'同意':'未授權')).join(' · ')],['資料來源','已提交入庫']])+
+ dl([['聯繫方式',r.contact],['語言',(r.languages||[]).join('、')],['主／副行業',[r.industry,r.secondaryIndustry].filter(Boolean).join(' ／ ')],['細分領域',r.specialty],['工作 / AI 年資',[r.years,r.aiYears].map(n=>n!==''&&n!=null?n+' 年':'—').join(' / ')],['授權選擇',['入庫','研討會聯絡','對外公開'].map((l,i)=>l+' '+(r.consents?.[['storage','seminar','public'][i]]?'同意':'未授權')).join(' · ')],['資料來源','已提交入庫']])+
  '<section><h3>最佳實踐 · '+r.cases.length+'</h3>'+r.cases.map(c=>'<details><summary>'+e(c.title||'未命名案例')+'</summary>'+dl([['經營環節',c.stage],['操作場景',c.scene],['原有痛點',c.pain],['解決工作流',c.workflow],['前後比較',[c.metric,[c.before,c.after].map(v=>v??'—').join(' → '),c.unit].filter(Boolean).join(' ')],['工具與來源',(c.tools||[]).map(t=>t.name+'（'+t.source+'）').join('、')],['效果',c.effects],['剩餘問題',c.remaining],['改造適配',c.adaptation],['自研產品化',c.product],['下一步',c.next],['本人貢獻',c.role]])+materials(c.materials)+'</details>').join('')+'</section>'+
  '<section><h3>未解決痛點 · '+r.pains.length+'</h3>'+r.pains.map(p=>'<details><summary>'+e(p.title||'未命名痛點')+'</summary>'+dl([['說明',p.description],['關聯案例',r.cases.find(c=>c.id===p.caseId)?.title||'獨立痛點']])+'</details>').join('')+'</section></article>');
 }
-function about(){openModal('資料使用說明','<article class="detail about"><h3>草稿與提交</h3><p>草稿保存在目前瀏覽器。提交時，人才資料、案例、痛點、授權選擇及補充材料會一併存入人才庫，並顯示收件編號。舊版在本機填寫的紀錄需重新確認授權後提交。</p><h3>誰能查看資料？</h3><p>任何取得本站網址的人都可查閱及匯出已同意開放的完整紀錄，包含姓名、公司、聯繫方式、案例、痛點、圖片、連結及授權選擇。填表人可另行選擇是否接受研討會邀請，以及是否授權主辦方在本站以外發布案例摘要。</p><h3>報告與評級</h3><p>報告依已提交紀錄彙總，成效數據由填表人提供。證書評級、真實性審核及商業化安排仍待確定。</p></article>');}
+function about(){openModal('資料使用說明','<article class="detail about"><h3>草稿與提交</h3><p>草稿保存在目前瀏覽器。提交時，人才資料、案例、痛點、授權選擇及補充材料會一併存入人才庫，並顯示收件編號。舊版在本機填寫的紀錄需重新確認授權後提交。</p><h3>誰能查看資料？</h3><p>訪客可直接填表。持有存取碼的人可以查閱及匯出已提交的紀錄，並查看行業報告。研討會邀請及站外發布案例摘要各有獨立授權。</p><h3>報告與評級</h3><p>報告依已提交紀錄彙總，成效數據由填表人提供。證書評級、真實性審核及商業化安排仍待確定。</p></article>');}
 function render(){
   if(observer)observer.disconnect();
   navigation();
   if(view==='home')visitor();
-  else if(listState!=='ready')listStatus();
+  else if(adminState!=='ready')adminGate();
   else if(view==='admin')dashboard();
   else if(view==='people')catalog();
   else window.Reports.render(view);
@@ -150,14 +182,15 @@ function drawTerrain(){
  }
  draw();observer=new ResizeObserver(draw);observer.observe(canvas.parentElement);
 }
-window.App={records:()=>view==='home'?drafts:dataset,save,uid:()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2),escape:e,close,toast,openModal,rerender:render,openRecord,go,icon};
+window.App={checkAccess,records:()=>view==='home'?drafts:dataset,save,uid:()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2),escape:e,close,toast,openModal,rerender:render,openRecord,go,icon};
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon,17));
 document.addEventListener('click',ev=>{const el=ev.target.closest('button,a');if(!el)return;
  if(el.hasAttribute('data-new')){
    if(view==='home'){receipt=null;Intake.newRecord();}
    else{openNewForm=true;go('home');}
  }
- else if(el.hasAttribute('data-refresh') && view!=='home')loadList();
+ else if(el.hasAttribute('data-refresh') && view!=='home')loadAdmin();
+ else if(el.hasAttribute('data-logout'))logout(el);
  else if(el.dataset.record)openRecord(el.dataset.record);
  else if(el.dataset.edit && view==='home')Intake.open(el.dataset.edit);
  else if(el.dataset.action==='about')about();
@@ -166,12 +199,33 @@ document.addEventListener('click',ev=>{const el=ev.target.closest('button,a');if
 });
 $('closeDialog').onclick=close;$('modal').addEventListener('cancel',ev=>{ev.preventDefault();close();});$('modal').addEventListener('click',ev=>{if(ev.target===$('modal')){const b=ev.target.getBoundingClientRect();if(ev.clientX<b.left||ev.clientX>b.right||ev.clientY<b.top||ev.clientY>b.bottom)close();}});
 $('menubtn').onclick=()=>{const b=document.querySelector('.layout').classList.toggle('nav-open');$('menubtn').setAttribute('aria-expanded',String(b));};$('scrim').onclick=$('menubtn').onclick;
-
+const sessionChannel=typeof BroadcastChannel==='function'?new BroadcastChannel('fieldnotes.admin.session'):null;
+if(sessionChannel)sessionChannel.onmessage=ev=>{
+  if(ev.data==='logout' && view!=='home'){forgetAdmin();adminState='signedout';render();}
+};
+// Recheck before exporting, and while a protected view is visible.
+async function checkAccess(){
+  if(view==='home'||adminState!=='ready')return false;
+  const version=sessionVersion;
+  try{
+    const session=await cloud.request('/api/session');
+    if(version!==sessionVersion)return false;
+    if(session.authenticated)return true;
+    forgetAdmin();adminState='signedout';
+  }catch{
+    if(version!==sessionVersion)return false;
+    forgetAdmin();adminState='failed';adminError='無法確認存取權限。請重新連接後再查看紀錄。';
+  }
+  render();return false;
+}
+function checkVisibleSession(){if(!document.hidden)void checkAccess();}
+document.addEventListener('visibilitychange',checkVisibleSession);
+setInterval(checkVisibleSession,30000);
 window.addEventListener('hashchange',route);
 window.addEventListener('storage',ev=>{
   if(view==='home' && (!ev.key||ev.key===cloud.draftsKey)){refreshDrafts();render();}
 });
-window.addEventListener('pagehide',()=>{if(view!=='home'){invalidateList();$('view').replaceChildren();}});
+window.addEventListener('pagehide',()=>{if(view!=='home'){forgetAdmin();$('view').replaceChildren();}});
 window.addEventListener('pageshow',ev=>{if(ev.persisted)route();});
 window.addEventListener('beforeunload',ev=>{if(window.Intake?.hasUnsavedChanges()){ev.preventDefault();ev.returnValue='';}});
 route();

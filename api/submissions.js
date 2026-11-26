@@ -2,6 +2,7 @@
 
 const {MAX_DOCUMENT_BYTES, normalizeSubmission, SubmissionError} = require('../lib/submission-validation');
 const store = require('../lib/submissions');
+const {canRead} = require('../lib/admin');
 
 function jsonBody(req) {
   if (!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || '')) {
@@ -29,6 +30,7 @@ module.exports = async function submissions(req, res) {
   res.setHeader('Cache-Control', 'private, no-store, max-age=0');
   res.setHeader('Vercel-CDN-Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Vary', 'Cookie');
   try {
     if (req.method === 'POST') {
       const record = normalizeSubmission(jsonBody(req));
@@ -39,6 +41,7 @@ module.exports = async function submissions(req, res) {
       res.setHeader('Allow', 'GET, POST');
       throw new SubmissionError(405, '此端點不支援目前的操作。');
     }
+    if (!canRead(req)) throw new SubmissionError(401, '請先輸入存取碼以查看人才庫。');
     return res.status(200).json(await store.list(req.query?.cursor));
   } catch (error) {
     if (error instanceof SubmissionError) return res.status(error.status).json({error: error.message});
