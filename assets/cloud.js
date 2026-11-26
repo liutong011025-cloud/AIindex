@@ -1,7 +1,8 @@
 (() => {
   'use strict';
 
-  const draftsKey = 'fieldnotes.talent.drafts.v2';
+  const draftsKey = 'fieldnotes.talent.drafts.v3';
+  const privateDraftsKey = 'fieldnotes.talent.drafts.v2';
   const previousKey = 'fieldnotes.talent.records.v1';
   const maxBytes = 3.5 * 1024 * 1024;
   const draftError = '無法儲存本機草稿。請檢查瀏覽器儲存權限或減少圖片。';
@@ -13,7 +14,7 @@
       if (!Array.isArray(list)) throw new Error(draftError);
       return list;
     }
-    const previous = JSON.parse(localStorage.getItem(previousKey) || '[]');
+    const previous = JSON.parse(localStorage.getItem(privateDraftsKey) ?? localStorage.getItem(previousKey) ?? '[]');
     if (!Array.isArray(previous)) throw new Error(draftError);
     // Both drafts and "submitted" rows from the local-only version stayed on this device.
     // Renewal of consent is required before sending either to the new database.
@@ -30,7 +31,11 @@
 
   function changeDraft(record, remove = false) {
     const next = readDrafts().filter(entry => entry.id !== record.id);
-    if (!remove) next.unshift({...record, status: 'draft'});
+    if (!remove) {
+      const draft = {...record, status: 'draft'};
+      delete draft.accessNoticeVersion;
+      next.unshift(draft);
+    }
     try {
       localStorage.setItem(draftsKey, JSON.stringify(next));
     } catch {

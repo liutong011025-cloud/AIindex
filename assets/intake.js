@@ -145,11 +145,11 @@
   function consents() {
     const r=session.data;
     const permission=(key,label,info)=>'<label class="it-permit"><input type="checkbox" data-consent="'+key+'"'+(r.consents[key]?' checked':'')+'><span><strong>'+label+'</strong><small>'+info+'</small></span></label>';
-    return '<h3>授權與提交</h3><p class="it-desc">請逐項確認資料用途。提交後，授權管理員可查閱及匯出本次紀錄。</p>'+
+    return '<h3>授權與提交</h3><p class="it-desc">請逐項確認資料用途。提交後，任何取得本站網址的人都可查閱及下載整份紀錄。</p>'+
       '<div class="it-review"><b>'+escape(r.name||'未填姓名')+'</b><span>'+escape(r.industry||'未填主要行業')+'</span><span>'+r.cases.length+' 個案例</span><span>'+r.pains.length+' 個痛點</span></div>'+
-      permission('storage','同意人才資料入庫 <b class="it-required">*</b>','同意將所填人才資料、案例、痛點及補充材料儲存於雲端人才庫，供管理員內部檢視及行業研究。')+
+      permission('storage','同意入庫，並開放本站訪客查閱及匯出整份紀錄 <b class="it-required">*</b>','範圍包含姓名、公司與職位、聯繫方式、語言與年資、案例、未解決痛點、補充材料（圖片及連結）與授權選擇。任何開啟本站的人都可查閱及匯出。')+
       permission('seminar','願意接受研討會邀請','可透過所填聯繫方式聯絡我，討論研討會參與安排。')+
-      permission('public','同意對外公開案例摘要','公開授權範圍限案例摘要。姓名、聯繫方式及補充材料僅供內部檢視。')+
+      permission('public','另行同意主辦方在本站以外發布案例摘要','授權主辦方將案例摘要用於站外報告或活動。這是獨立於本站查閱及匯出的選擇。')+
       '<p class="it-hint">草稿留在目前瀏覽器。取得收件編號即代表本次資料已提交入庫。</p>';
   }
   function paint(focusField, focusIx) {
@@ -278,6 +278,7 @@
     try{
       const snapshot=JSON.parse(JSON.stringify(s.data));
       snapshot.updatedAt=new Date().toISOString();snapshot.status=submit?'submitted':'draft';
+      if(submit)snapshot.accessNoticeVersion='domain-open-v1';
       for(const key of ['years','aiYears'])if(snapshot[key]!==''&&snapshot[key]!=null&&Number.isFinite(Number(snapshot[key])))snapshot[key]=Number(snapshot[key]);
       const result=await app().save(snapshot);
       if(result===false)throw Error('save');

@@ -8,7 +8,7 @@ const {normalizeSubmission} = require('../lib/submission-validation');
 
 function entry() {
   return {
-    id: randomUUID(), name: '測試人才', industry: '教育', status: 'submitted',
+    id: randomUUID(), name: '測試人才', contact:'contact@example.com', industry: '教育', status: 'submitted', accessNoticeVersion:'domain-open-v1',
     consents: {storage: true, public: false, seminar: true},
     cases: [{id:'practice-1', title:'課程設計', before:0, tools:[{name:'課程助手',source:'自研'}], materials:[]}],
     pains: [{id:'pain-1',title:'校對',caseId:'practice-1'}, {id:'pain-2',title:'排程',caseId:''}]
@@ -27,11 +27,13 @@ test('captures linked/independent pains, zero baselines, tool sources and separa
   assert.equal(row.pains[1].caseId, '');
   assert.equal(row.cases[0].before, '0');
   assert.equal(row.cases[0].tools[0].source, '自研');
+  assert.equal(row.accessNoticeVersion, 'domain-open-v1');
   assert.deepEqual(row.consents, {storage:true, public:false, seminar:true});
 });
 
 test('server checks consent, mode, linked IDs, uploaded material and copied demos', () => {
   for (const change of [
+    r => {delete r.accessNoticeVersion;}, r => {r.accessNoticeVersion = 'old';},
     r => {r.consents.storage = false;}, r => {r.consents.public = 'false';},
     r => {r.status = 'draft';}, r => {r.isDemo = true;},
     r => {r.cases.push(r.cases[0]);}, r => {r.pains[0].caseId = 'missing';},
@@ -43,11 +45,7 @@ test('server checks consent, mode, linked IDs, uploaded material and copied demo
   }
 });
 
-test('private reads require a valid administrator session and storage is append-only', async () => {
-  const result = await request('GET');
-  assert.equal(result.code,401);
-  assert.match(result.headers['Cache-Control'],/no-store/);
-  assert.equal(result.data.records, undefined);
+test('submissions cannot be removed through the public API', async () => {
   const unsupported = await request('DELETE');
   assert.equal(unsupported.code,405);
   assert.equal(unsupported.headers.Allow,'GET, POST');
@@ -60,7 +58,7 @@ test('public endpoint rejects unsupported content types, malformed JSON and over
 });
 
 // Use a fresh, disposable loopback database for the SQL/concurrency test.
-test('Postgres persists one immutable record under concurrent retries and supports paged reads', {skip:!process.env.AIINDEX_TEST_DATABASE_URL}, async () => {
+test('Postgres deduplicates retries and anonymous requests only return rows submitted under the public notice', {skip:!process.env.AIINDEX_TEST_DATABASE_URL}, async () => {
   const url = new URL(process.env.AIINDEX_TEST_DATABASE_URL);
   assert.ok(['127.0.0.1','localhost','[::1]'].includes(url.hostname));
   assert.equal(url.pathname, '/aiindex_test');
@@ -68,23 +66,31 @@ test('Postgres persists one immutable record under concurrent retries and suppor
   const store = require('../lib/submissions');
   const r = entry();
   const row = normalizeSubmission(r);
+  const oldRow = {...row, id: randomUUID(), name: '舊版內部測試'};
+  delete oldRow.accessNoticeVersion;
+  const {Client} = require('pg');
+  const client = new Client({connectionString: url.toString()});
+  await client.connect();
   try {
     const results = await Promise.all([store.submit(row),store.submit(row)]);
     assert.deepEqual(results.sort(),[false,true]);
     await assert.rejects(store.submit({...row,job:'不同內容'}), e => e.status === 409);
-    const page = await store.list();
-    const saved = page.records.find(item=>item.id===r.id);
+    const legacy = JSON.stringify(oldRow);
+    await client.query('INSERT INTO aiindex_private.submissions(id,payload,payload_bytes) VALUES ($1,$2::jsonb,$3)',[oldRow.id,legacy,Buffer.byteLength(legacy)]);
+    const page = await request('GET');
+    assert.equal(page.code,200);
+    assert.match(page.headers['Cache-Control'],/no-store/);
+    assert.ok(!page.data.records.some(item=>item.id===oldRow.id));
+    const saved = page.data.records.find(item=>item.id===r.id);
+    assert.equal(saved.contact,row.contact);
     assert.ok(saved.createdAt);
     assert.deepEqual(saved.cases,row.cases);
     assert.deepEqual(saved.consents,row.consents);
     assert.deepEqual(saved.pains,row.pains);
     assert.deepEqual((await store.list('1')).records,[]);
   } finally {
-    const {Client} = require('pg');
-    const client = new Client({connectionString: url.toString()});
-    await client.connect();
     try {
-      await client.query('DELETE FROM aiindex_private.submissions WHERE id = $1',[r.id]);
+      await client.query('DELETE FROM aiindex_private.submissions WHERE id = ANY($1::text[])',[[r.id,oldRow.id]]);
     } finally {
       await client.end();
     }
