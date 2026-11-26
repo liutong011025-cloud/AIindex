@@ -43,13 +43,14 @@ test('server checks consent, mode, linked IDs, uploaded material and copied demo
   }
 });
 
-test('private reads and cleanup require a valid administrator session', async () => {
-  for (const method of ['GET','DELETE']) {
-    const result = await request(method);
-    assert.equal(result.code,401);
-    assert.match(result.headers['Cache-Control'],/no-store/);
-    assert.equal(result.data.records, undefined);
-  }
+test('private reads require a valid administrator session and storage is append-only', async () => {
+  const result = await request('GET');
+  assert.equal(result.code,401);
+  assert.match(result.headers['Cache-Control'],/no-store/);
+  assert.equal(result.data.records, undefined);
+  const unsupported = await request('DELETE');
+  assert.equal(unsupported.code,405);
+  assert.equal(unsupported.headers.Allow,'GET, POST');
 });
 
 test('public endpoint rejects unsupported content types, malformed JSON and oversized requests', async () => {
@@ -59,13 +60,13 @@ test('public endpoint rejects unsupported content types, malformed JSON and over
 });
 
 // Use a fresh, disposable loopback database for the SQL/concurrency test.
-test('Postgres persists one immutable record under concurrent retries, pages and cleans verification rows', {skip:!process.env.AIINDEX_TEST_DATABASE_URL}, async () => {
+test('Postgres persists one immutable record under concurrent retries and supports paged reads', {skip:!process.env.AIINDEX_TEST_DATABASE_URL}, async () => {
   const url = new URL(process.env.AIINDEX_TEST_DATABASE_URL);
   assert.ok(['127.0.0.1','localhost','[::1]'].includes(url.hostname));
   assert.equal(url.pathname, '/aiindex_test');
   process.env.DATABASE_URL = url.toString();
   const store = require('../lib/submissions');
-  const r = entry(); r.id='verification-'+randomUUID(); r.name='系統驗證（虛構）';
+  const r = entry();
   const row = normalizeSubmission(r);
   try {
     const results = await Promise.all([store.submit(row),store.submit(row)]);
@@ -78,9 +79,14 @@ test('Postgres persists one immutable record under concurrent retries, pages and
     assert.deepEqual(saved.consents,row.consents);
     assert.deepEqual(saved.pains,row.pains);
     assert.deepEqual((await store.list('1')).records,[]);
-    await assert.rejects(store.removeVerification('ordinary'), e => e.status === 400);
   } finally {
-    await store.removeVerification(r.id);
+    const {Client} = require('pg');
+    const client = new Client({connectionString: url.toString()});
+    await client.connect();
+    try {
+      await client.query('DELETE FROM aiindex_private.submissions WHERE id = $1',[r.id]);
+    } finally {
+      await client.end();
+    }
   }
-  assert.ok((await store.list()).records.every(item=>item.id!==r.id));
 });

@@ -1,6 +1,6 @@
 'use strict';
 
-const {isAdmin, sameOrigin} = require('../lib/admin');
+const {isAdmin} = require('../lib/admin');
 const {MAX_DOCUMENT_BYTES, normalizeSubmission, SubmissionError} = require('../lib/submission-validation');
 const store = require('../lib/submissions');
 
@@ -37,15 +37,12 @@ module.exports = async function submissions(req, res) {
       const created = await store.submit(record);
       return res.status(created ? 201 : 200).json({ok: true, id: record.id});
     }
-    if (!['GET', 'DELETE'].includes(req.method)) {
-      res.setHeader('Allow', 'GET, POST, DELETE');
+    if (req.method !== 'GET') {
+      res.setHeader('Allow', 'GET, POST');
       throw new SubmissionError(405, '此端點不支援目前的操作。');
     }
     if (!await isAdmin(req)) throw new SubmissionError(401, '請先登入管理後台。');
-    if (req.method === 'GET') return res.status(200).json(await store.list(req.query?.cursor));
-    if (!sameOrigin(req)) throw new SubmissionError(403, '請從本站執行操作。');
-    await store.removeVerification(jsonBody(req)?.id);
-    return res.status(200).json({ok: true});
+    return res.status(200).json(await store.list(req.query?.cursor));
   } catch (error) {
     if (error instanceof SubmissionError) return res.status(error.status).json({error: error.message});
     console.error('Submission database operation:', error.code || 'unavailable');
