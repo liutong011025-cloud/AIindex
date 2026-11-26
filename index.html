@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#202e41"><meta name="color-scheme" content="light"><title>實踐誌 · AI 行業人才庫</title>
+<style>:root{--paper:#f6f5f1;--surface:#fffefa;--ink:#243145;--sub:#68717b;--line:#dfdfd8;--navy:#213248;--coral:#f29578;--soft:#f9e7df;--green:#33766b;--sans:Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--mono:"IBM Plex Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:14px/1.55 var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button,a,select{touch-action:manipulation}button{cursor:pointer;color:inherit}button{border:0;background:transparent}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #cb6949;outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}svg{display:inline-block;vertical-align:middle;flex:none}h1,h2,h3,p{margin:0}.layout{display:grid;grid-template-columns:212px minmax(0,1fr);min-height:100vh}.sidebar{display:flex;flex-direction:column;background:#f1f0eb;border-right:1px solid var(--line);position:sticky;top:0;height:100dvh;z-index:6}.brand{display:flex;align-items:center;gap:12px;margin:33px 22px 46px}.brand strong{display:block;letter-spacing:.12em;font-size:23px;font-weight:800;line-height:1.1}.brand small{display:block;letter-spacing:.19em;font:600 9px/1.5 var(--mono);letter-spacing:.19em;margin-top:5px}.logo{color:#f6a285;background:#233248;border-radius:10px;display:grid;place-items:center;width:45px;height:45px}.logo svg{width:34px;height:34px}.navgroup{margin:0 15px 27px}.navlabel{font-size:11px;font-weight:700;letter-spacing:.12em;color:#747c7f;margin:0 12px 10px}.navlink{height:43px;display:flex;align-items:center;gap:12px;border-radius:7px;margin:3px 0;padding:0 13px;color:#515e68;font-weight:600;transition:background .15s}.navlink:hover{background:#e8e8e1}.navlink.active{color:#934527;background:#f4ded1}.navlink.active svg{stroke:#a95134}.nav-count{margin-left:auto;font:11px var(--mono);color:#727a7f;background:#e5e5df;border-radius:4px;padding:3px 6px}.side-bottom{margin:auto 15px 0}.side-help{display:flex;align-items:center;gap:11px;padding:12px;font-size:13px;color:var(--sub);width:100%}.workspace-owner{display:flex;align-items:center;gap:11px;padding:21px 5px;border-top:1px solid #d9dad3;margin-top:9px}.owner-mark{width:34px;height:34px;background:#dce3d9;color:#425e52;display:grid;place-items:center;border:1px solid #c9d2c7;border-radius:50%;font-weight:700}.workspace-owner b,.workspace-owner small{display:block}.workspace-owner b{font-size:13px}.workspace-owner small{font-size:11px;color:var(--sub);margin-top:1px}.online,.env i,.hero-label i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#6f9480}.online{margin-left:auto;margin-right:9px}main{min-width:0}.topbar{height:63px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,2.6vw,44px);background:#faf9f5}.breadcrumbs,.env{display:flex;align-items:center;gap:11px}.breadcrumbs{font-size:12px;color:var(--sub)}.breadcrumbs strong{color:#384655;font-weight:600}.crumb-sep{color:#a5a6a2}.crumb-icon{color:#77818c}.env{font-size:12px;color:#626b69}.envline{height:17px;width:1px;background:var(--line);margin:0 2px}.iconbtn,#menubtn{display:grid;place-items:center;min-height:32px;min-width:32px;border-radius:6px}.iconbtn:hover,#menubtn:hover{background:#eaeae3}#menubtn,#scrim{display:none}#view{max-width:1600px;margin:auto;padding:25px clamp(20px,2.6vw,44px) 32px}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:13px;background:#223348;color:#fffaf1;min-height:215px;display:flex;align-items:center;padding:28px 34px}.hero-copy{position:relative;z-index:2}.hero-label{display:flex;align-items:center;gap:9px;font:600 10px/1.2 var(--mono);letter-spacing:.16em;color:#edb9a4}.hero-label .rule{width:24px;height:2px;background:#f0a68d}.hero h1{font-size:clamp(28px,3vw,44px);letter-spacing:.045em;line-height:1.22;margin:12px 0 8px;font-weight:750}.hero p{color:#c5cfd6;font-size:13px;letter-spacing:.045em}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.hero .actions{margin-top:22px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:6px;padding:8px 14px;font-size:13px;font-weight:650;border:1px solid var(--line);background:var(--surface);line-height:1.5;min-height:36px}.btn:hover{filter:brightness(.96)}.btn-primary{background:var(--coral);border-color:var(--coral);color:#332b2a}.btn-ghost{background:#2a3c51d9;border-color:#576474;color:#f8f5ef}.terrain{position:absolute;inset:0 0 0 auto;width:53%;height:100%;overflow:hidden;z-index:0;pointer-events:none}.terrain canvas{width:100%;height:100%;display:block}.terrain:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#223348 0%,transparent 21%)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:17px 0 23px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;padding:16px 18px 14px;min-height:102px;text-align:left}.stat:hover{border-color:#bebfb8}.stat-label{font-size:13px;color:#5c6670;font-weight:600}.stat strong{font:600 32px/1.1 var(--sans);letter-spacing:-.045em;display:block;margin-top:7px;font-variant-numeric:tabular-nums}.stat-ico{width:31px;height:31px;border-radius:8px;display:grid;place-items:center}.tone0{background:#f9e5d9;color:#a45c3f}.tone1{background:#e0ece6;color:#46776b}.tone2{background:#faebd5;color:#a77b3b}.tone3{background:#e4e8f2;color:#576c8b}.stat-note{font-size:11px;color:#747d81;margin-top:6px;grid-column:1/-1}
+.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(238px,1fr);gap:17px;align-items:stretch}.panel{background:var(--surface);border:1px solid var(--line);border-radius:11px;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px 21px 16px}.heading{display:flex;align-items:center;gap:9px}.heading svg{color:#6e797f}.panel h2{font-size:17px;letter-spacing:.025em}.text-link{display:inline-flex;align-items:center;gap:5px;color:#69747b;font-size:12px;padding:4px 0;white-space:nowrap}.text-link:hover{color:#984d32}.table-wrap{overflow-x:auto}.people-table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}.people-table th{background:#f5f5f0;color:#788084;font-size:11px;font-weight:550;letter-spacing:.055em;padding:9px 12px}.people-table td{border-bottom:1px solid #eeeee7;padding:11px 12px;font-size:12px}.people-table th:first-child,.people-table td:first-child{padding-left:21px}.people-table th:last-child,.people-table td:last-child{padding-right:21px}.people-table tbody tr:last-child td{border-bottom:0}.people-table tbody tr:hover{background:#faf8f3}.person-link{display:flex;align-items:center;gap:10px;text-align:left;padding:0}.avatar{height:33px;width:33px;border-radius:10px;display:grid;place-items:center;font-size:14px;font-weight:700}.person-link b{font-size:13px;color:#313e49}.person-link small{display:block;color:#737d81;font-size:11px;margin-top:1px;max-width:178px;overflow:hidden;text-overflow:ellipsis}.industry-tag{display:inline-flex;border:1px solid #dedfd7;background:#f5f5ef;color:#596564;line-height:1.5;border-radius:4px;padding:1px 6px;font-size:11px}.status{display:inline-flex;align-items:center;gap:5px;font-size:11px;white-space:nowrap}.status:before{content:"";width:6px;height:6px;border-radius:50%;background:#5d8c79}.status.draft:before{background:#c3975c}.status.draft{color:#9b743b}.status.submitted{color:#57816c}.mono,.chart-count,.table-count{font:12px var(--mono);font-variant-numeric:tabular-nums}.chart-body{padding:0 21px 18px}.chart-sub{font-size:11px;color:#788080;display:flex;justify-content:space-between;padding:3px 0 12px}.chart-row{display:grid;grid-template-columns:1fr auto;gap:5px 9px;width:100%;text-align:left;padding:7px 0}.chart-row:hover .chart-label{color:#a14b31}.chart-label{font-size:12px;font-weight:600}.chart-count{color:#667079}.bar-track{grid-column:1/-1;display:block;height:6px;border-radius:3px;background:#edeee8;overflow:hidden}.bar-track i{display:block;height:100%;border-radius:3px}.chart-footer{border-top:1px solid var(--line);padding:11px 21px;display:flex;justify-content:space-between;align-items:center;color:#6c767a;font-size:11px}.chart-footer span{display:flex;gap:6px;align-items:center}.panel.industry{display:flex;flex-direction:column}.industry .chart-body{flex:1}.recent-footer,.dash-foot{color:#798183;font-size:11px}.recent-footer{border-top:1px solid #eeeee7;display:flex;gap:6px;align-items:center;padding:12px 21px}.dash-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}.dash-foot span{display:inline-flex;align-items:center;gap:6px}.catalog-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 22px}.catalog-header h1{font-size:30px;letter-spacing:.02em}.catalog-header p,.detail-muted{font-size:13px;color:var(--sub);margin-top:5px}.filters{display:flex;align-items:center;gap:10px;margin:0 0 16px;flex-wrap:wrap}.filters input,.filters select{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:7px;min-height:38px;padding:6px 10px;color:var(--ink)}.filters .searchbox{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:7px;background:var(--surface);padding-left:10px;color:#778089}.searchbox input{background:transparent;border:none;width:235px}.result-total{font-size:12px;color:var(--sub);margin-left:auto}.empty{padding:38px 15px;color:var(--sub);text-align:center}
+dialog{border:1px solid #d8dbd6;border-radius:14px;padding:0;color:var(--ink);background:#fbfaf6;width:min(850px,calc(100% - 26px));max-height:92dvh;box-shadow:0 28px 100px #14283b40;overflow:auto}dialog::backdrop{background:#14243576;backdrop-filter:blur(3px)}.dialog-head{position:sticky;top:0;z-index:3;background:#fbfaf6;display:flex;align-items:center;justify-content:space-between;padding:13px 22px;border-bottom:1px solid var(--line)}.dialog-head h2{font-size:18px}.detail{padding:21px}.detail-identity{display:flex;align-items:center;gap:12px}.detail-identity .avatar{height:46px;width:46px;font-size:22px}.detail-identity h3{font-size:23px}.detail .actions{margin-left:auto}.detail dl{display:grid;grid-template-columns:112px 1fr;gap:9px 13px;line-height:1.65;font-size:13px}.detail dt{color:var(--sub)}.detail dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}.detail section{border-top:1px solid var(--line);margin-top:19px;padding-top:16px}.detail section h3{font-size:16px}.detail details{border:1px solid var(--line);background:#fffefa;border-radius:7px;padding:10px 13px;margin-top:8px}.detail summary{cursor:pointer;font-weight:600;font-size:14px}.detail .material-img{max-width:170px;max-height:110px;object-fit:contain}.detail .material-link{color:#8b4732;text-decoration:underline}.about p{margin:5px 0 15px;color:#606c71}.about h3{font-size:15px}#toast{position:fixed;left:50%;bottom:19px;transform:translateX(-50%);z-index:1000;background:#233344;color:#fffaf2;border-radius:7px;box-shadow:0 4px 18px #1d2d3b28;padding:10px 16px;pointer-events:none;opacity:0;transition:opacity .2s;max-width:92%;width:max-content}#toast[data-visible=true]{opacity:1}body:has(dialog[open]){overflow:hidden}
+@media(min-width:1500px){.layout{grid-template-columns:236px minmax(0,1fr)}.hero{min-height:240px}.stat{padding:20px 23px}.people-table td{padding-top:15px;padding-bottom:15px}}
+@media(max-width:1120px){.layout{grid-template-columns:177px minmax(0,1fr)}.brand{margin-left:19px}.navgroup{margin-left:10px;margin-right:10px}.dashboard-grid{grid-template-columns:minmax(0,1.6fr) minmax(215px,.9fr)}.panel-head{padding:17px 15px 13px}.people-table td,.people-table th{padding-left:8px;padding-right:8px}.people-table th:first-child,.people-table td:first-child{padding-left:15px}.stat{padding:14px}.dash-count{display:none}.person-link small{max-width:132px}.hero{padding-left:27px}}
+@media(max-width:860px){.layout{display:block}.sidebar{position:fixed;width:218px;inset:0 auto 0 0;transform:translateX(-100%);transition:transform .18s}.layout.nav-open .sidebar{transform:translateX(0)}.layout.nav-open #scrim{display:block;position:fixed;inset:0;background:#17263455;z-index:5}#menubtn{display:grid}.crumb-icon{display:none}.topbar{height:52px}.stats{gap:9px}.dashboard-grid{grid-template-columns:minmax(0,1.55fr) minmax(210px,.9fr)}}
+@media(max-width:680px){#view{padding:15px 13px 25px}.topbar{padding:0 10px}.breadcrumbs,.env{gap:6px}.hero{min-height:207px;padding:22px}.hero h1{font-size:29px}.hero p{max-width:235px;font-size:12px}.terrain{width:49%;opacity:.69}.hero .btn{font-size:12px;padding:8px 10px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));margin:11px 0 13px}.stat{min-height:90px;padding:13px}.stat strong{font-size:28px}.dashboard-grid{grid-template-columns:1fr;gap:13px}.dash-foot{flex-wrap:wrap}.catalog-header h1{font-size:25px}.filters .searchbox{width:100%}.searchbox input{flex:1;width:0}.catalog-header{align-items:flex-start}.detail{padding:15px}.detail dl{grid-template-columns:86px 1fr}.detail-identity{flex-wrap:wrap}.detail-identity .actions{margin-left:0}.dialog-head{padding:11px 15px}.dash-count{display:table-cell}.recent-footer{padding:10px 15px}.people-table th:last-child,.people-table td:last-child{padding-right:10px}.people-table th,.people-table td{padding-left:5px;padding-right:5px}.person-link{gap:7px}.person-link small{max-width:115px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+#modalBody>.it-editor,#modalBody>.rv-modal{padding:20px 22px} @media(max-width:620px){#modalBody>.it-editor,#modalBody>.rv-modal{padding:13px}}
+</style></head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><a class="brand" href="#home" aria-label="實踐誌首頁"><span class="logo"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="m4 11 14-7 14 7-14 7z" fill="currentColor"/><path d="m5 17 13 6 13-6M5 23l13 6 13-6" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></span><span><strong>實踐誌</strong><small>FIELDNOTES</small></span></a>
+<nav id="nav" aria-label="主要導覽"></nav>
+<div class="side-bottom"><button data-action="about" class="side-help"><span data-icon="info"></span> 原型說明</button>
+<div class="workspace-owner"><span class="owner-mark">研</span><span><b>研究工作區</b><small>本機演示空間</small></span><span class="online"></span></div></div></aside>
+<button id="scrim" aria-label="關閉導覽"></button>
+<main><header class="topbar"><div class="breadcrumbs"><button id="menubtn" aria-label="開啟導覽" aria-expanded="false"><span data-icon="menu"></span></button><span class="crumb-icon" data-icon="panel"></span><span>研究工作區</span><span class="crumb-sep">/</span><strong id="currentPage">工作台總覽</strong></div><div class="env"><i></i> 本機演示 <span class="envline"></span><button class="iconbtn" data-action="about" aria-label="查看原型說明"><span data-icon="help"></span></button></div></header>
+<div id="view"></div></main></div>
+<dialog id="modal"><div class="dialog-head"><h2 id="modalTitle"></h2><button class="iconbtn" id="closeDialog" aria-label="關閉視窗"><span data-icon="x"></span></button></div><div id="modalBody"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>/* Fictional local demonstration records. The people, companies and measurements are invented. */
+(() => {
+  const submitted = 'submitted';
+  const draft = 'draft';
+  const makeTool = (name, source = '官方') => ({ name, source });
+  const practice = (id, title, stage, scene, pain, workflow, comparison, tools, findings) => ({
+    id, title, stage, scene, pain, workflow,
+    metric: comparison[0], before: String(comparison[1]), after: String(comparison[2]), unit: comparison[3],
+    tools, effects: findings[0], remaining: findings[1], adaptation: findings[2],
+    product: findings[3], next: findings[4], role: findings[5], materials: []
+  });
+  const issue = (id, title, description, caseId = '') => ({ id, title, description, caseId });
+  const talent = (id, status, name, company, job, email, languages, industry, secondaryIndustry, specialty,
+                  years, aiYears, seminar, cases, pains, day) => ({
+    id, status, name, company, job, contact: email + '@example.com', languages, industry, secondaryIndustry, specialty,
+    years, aiYears, consents: { storage: status === submitted, seminar, public: false },
+    cases, pains, createdAt: '2026-11-02T03:00:00.000Z',
+    updatedAt: '2026-11-' + day + 'T02:00:00.000Z', isDemo: true
+  });
+
+  window.SAMPLES = [
+    talent('demo-t01', submitted, '林映彤', '序禾精密', '製程改善經理', 'yingtung.lin',
+      ['中文', '英文'], '製造業', '資訊科技', '精密零件與品質管理', 11, 3, true, [
+        practice('demo-c01', '用視覺模型預篩零件外觀瑕疵', '品質管理', '外觀檢測',
+          '細小刮痕需逐張放大照片比對，檢驗員覆判時間不一。',
+          '產線相機取像 → 模型圈出疑似刮痕 → 品檢員覆判 → 回填缺陷類別。',
+          ['每批人工覆判時間', 45, 18, '分鐘'], [makeTool('PyTorch'), makeTool('瑕疵標註台', '自研')],
+          ['示例批次縮短覆判時間，仍保留人工放行。', '反光材質容易誤判。', '換線時須重設光源並補拍樣本。', '內部標註台試用中', '收集霧面與亮面樣本作分組驗證。', '訂定瑕疵標準並帶領品檢員覆判。']),
+        practice('demo-c02', '將夜班交接紀錄整理成設備工單', '設備維護', '工單分流',
+          '交接簿中同一故障有多種寫法，白班需逐條重抄。',
+          '輸入交接文字 → 擷取機台編號與症狀 → 班長確認 → 建立工單。',
+          ['每班整理時間', 32, 13, '分鐘'], [makeTool('Azure OpenAI'), makeTool('交接欄位映射器', '自研')],
+          ['班長可直接校對工單初稿。', '舊機台俗稱偶爾對錯編號。', '需先整理各廠設備別名。', '僅供廠內測試', '加入班別及維修優先次序。', '盤點班組術語並測試欄位。'])
+      ], [issue('demo-p01', '高反光零件的瑕疵標註不足', '換材質後容易把反射光斑當作刮痕，希望減少重標工時。', 'demo-c01')], '25'),
+    talent('demo-t02', submitted, '陳柏言', '微港商研', '營運分析師', 'pak.yin',
+      ['粵語', '中文', '英文'], '零售業', '電子商務', '跨渠道門店營運', 8, 3, true, [
+        practice('demo-c03', '從門店留言擷取缺貨訊號', '庫存管理', '需求預警',
+          '門市用即時訊息反映缺貨，採購常在週會才彙整。',
+          '匯入去識別留言 → 抽取貨號與地點 → 合併重複事件 → 店長核對清單。',
+          ['每週彙整工時', 6, 2, '小時'], [makeTool('ChatGPT'), makeTool('門店品項詞典', '自研')],
+          ['採購可提早看到需追查的品項。', '粵語暱稱同時指向多個貨號。', '新店需建立當地貨品別名。', '內部試用', '記錄店長駁回的預警。', '設計去重規則並主持門店試填。']),
+        practice('demo-c04', '商品頁雙語文案初稿', '市場推廣', '內容製作',
+          '產品特點反覆重譯，容易漏掉適用尺寸。',
+          '讀取已核准規格 → 生成中英初稿 → 標記缺漏 → 商品編輯覆核。',
+          ['每款商品編輯時間', 35, 17, '分鐘'], [makeTool('Claude')],
+          ['中英文初稿可同步檢查。', '品牌用字須逐項調整。', '先建立禁用詞與規格表。', '編輯團隊內測', '加入版次比對。', '制定品牌用字表並抽查成品。'])
+      ], [issue('demo-p02', '跨店商品暱稱難以對照', '相同簡稱可能對應兩種包裝，需要門店提供額外上下文。', 'demo-c03')], '24'),
+    talent('demo-t03', submitted, '許芷晴', '知灣學習社', '課程設計師', 'chiching.hsu',
+      ['中文', '粵語'], '教育業', '資訊科技', '成人教育與課程開發', 9, 2, true, [
+        practice('demo-c05', '把學員匿名提問整理成複習題', '教學設計', '教材編製',
+          '講師難以及時掌握同一單元中重複出現的疑問。',
+          '移除識別資料 → 將提問聚類 → 參照教材擬題 → 講師核定答案。',
+          ['每單元備題時間', 90, 48, '分鐘'], [makeTool('NotebookLM')],
+          ['講師可用提問分布安排複習順序。', '罕見但重要的問題容易被合併。', '需有核准教材及學習目標。', '教研團隊試用', '增加人工保留題功能。', '制定題目審核規則並追蹤講師回饋。'])
+      ], [issue('demo-p03', '粵語課堂術語轉錄不穩', '課堂中穿插英文縮寫，現有逐字稿需花時間校對。')], '23'),
+    talent('demo-t04', submitted, '周以謙', '岑沐金融科技', '風險營運主管', 'yihim.chau',
+      ['粵語', '英文'], '金融業', '資訊科技', '流程審閱與內控', 13, 4, false, [
+        practice('demo-c06', '為內控制度變更草擬差異清單', '內部控制', '文件審閱',
+          '制度換版後，營運人員須手動對照章節與表單。',
+          '切分兩版條文 → 對齊章節 → 列出差異與頁碼 → 主管核對原文。',
+          ['每份制度比對時間', 150, 70, '分鐘'], [makeTool('Azure OpenAI'), makeTool('條文比對器', '自研')],
+          ['審閱者可直接回查變更出處。', '跨章節搬移仍可能重複列出。', '需保留章節編號及原始頁碼。', '部門內部驗證', '加入表格差異測試。', '設計抽查清單並核定人工簽核流程。']),
+        practice('demo-c07', '客服知識庫附來源問答', '客戶服務', '知識檢索',
+          '新同事答覆例行問題時需查閱多份版本相近的手冊。',
+          '匯入有效版本 → 檢索段落 → 生成附頁碼的建議 → 專員覆核。',
+          ['找到適用條文時間', 8, 3, '分鐘'], [makeTool('Azure AI Search'), makeTool('Azure OpenAI')],
+          ['專員可追溯建議答覆的條文。', '兩份手冊口徑衝突時需人工判斷。', '先標記失效文件及閱讀權限。', '客服組試行', '增加版本衝突提示。', '整理問題集並覆核答案來源。'])
+      ], [issue('demo-p04', '掃描表格中的跨頁註腳易漏讀', '舊版內控手冊的表頭與附註分散在兩頁，需保留上下文。', 'demo-c06')], '22'),
+    talent('demo-t05', submitted, '梁嘉澄', '澄序資訊', '客戶方案顧問', 'kacheng.leung',
+      ['粵語', '中文', '英文'], '資訊科技', '專業服務', '企業知識管理', 7, 3, true, [
+        practice('demo-c08', '將技術支援工單分派至合適團隊', '客戶服務', '工單分流',
+          '同一問題因客戶用詞不同而轉派多次。',
+          '遮蔽客戶資料 → 分類問題並建議團隊 → 值班員確認 → 留存修正理由。',
+          ['每百張工單轉派數', 24, 13, '次'], [makeTool('Claude'), makeTool('n8n', '第三方')],
+          ['值班員可先處理需要跨組協作的工單。', '新服務尚未累積足夠標籤。', '須先統一跨組分類表。', '內部試行', '按月檢查錯派類別。', '設計問題標籤及人工作業環節。'])
+      ], [], '21'),
+    talent('demo-t06', submitted, '郭宇珩', '谷青智造', '供應鏈規劃師', 'yuheng.kuo',
+      ['中文', '英文'], '製造業', '物流業', '採購與供應鏈', 10, 2, false, [
+        practice('demo-c09', '從多版報價單擷取交期與條件', '採購管理', '文件審閱',
+          '各供應商報價格式不同，料號、幣別與交期容易抄錯。',
+          '讀取報價檔案 → 擷取欄位及來源 → 採購核對 → 輸出決策表。',
+          ['每份報價整理時間', 28, 12, '分鐘'], [makeTool('Azure AI Document Intelligence'), makeTool('報價核對台', '自研')],
+          ['採購可在同一畫面核對來源與欄位。', '手寫修訂仍須獨立核對。', '每間公司需建立料號映射。', '部門使用中', '測試多幣別及階梯報價。', '建立驗收樣本並檢查輸出。']),
+        practice('demo-c10', '把物流延誤通知轉為追蹤事件', '物流協調', '異常追蹤',
+          '供應商用不同語言回覆改期，調度員需手動彙整。',
+          '擷取郵件事件 → 對照採購單 → 產生交期候選值 → 調度員確認。',
+          ['每日更新清單時間', 55, 25, '分鐘'], [makeTool('ChatGPT'), makeTool('n8n', '第三方')],
+          ['調度可集中核對有改動的交期。', '相對日期偶爾對錯時區。', '要有供應商時區及訂單對照。', '小組試用', '加入假期曆及人工標記。', '定義事件欄位並組織使用者測試。'])
+      ], [issue('demo-p05', '多階梯報價條件難以標準化', '不同訂量和交期條件同時出現，現有欄位無法完整表達。', 'demo-c09')], '20'),
+    talent('demo-t07', draft, '何靖宜', '岸集選品', '品牌內容主任', 'zingyi.ho',
+      ['粵語', '中文'], '零售業', '文化創意', '商品內容與在地化', 6, 1, false, [
+        practice('demo-c11', '把直播逐字稿剪成商品介紹摘要', '市場推廣', '內容製作',
+          '長直播有大量閒聊，編輯需要找出各款商品的出現時間。',
+          '轉錄直播 → 比對商品清單 → 草擬時間碼與重點 → 編輯校閱。',
+          ['單場整理時間', 110, 64, '分鐘'], [makeTool('Whisper'), makeTool('ChatGPT')],
+          ['初稿可按商品逐段覆核。', '同款不同色的段落易混淆。', '直播前需備妥商品清單。', '構想驗證中', '補測多人對話錄音。', '對照人工時間碼並標記錯誤。'])
+      ], [], '19'),
+    talent('demo-t08', draft, '葉書寧', '曉澗研習所', '學習科技專員', 'shuning.yeh',
+      ['中文', '英文'], '教育業', '資訊科技', '教務資料整理', 5, 2, false, [
+        practice('demo-c12', '為跨校共備素材建立可搜尋索引', '教學設計', '知識檢索',
+          '不同講師以不同命名儲存教材，重用時難以尋找。',
+          '確認可索引文件 → 擷取課程主題 → 建議標籤 → 講師核准。',
+          ['尋找合適素材時間', 18, 9, '分鐘'], [makeTool('NotebookLM'), makeTool('共備標籤簿', '自研')],
+          ['講師可在索引中比對教材目標。', '跨科主題仍容易漏標。', '需先協調授權範圍及學科詞彙。', '構想驗證中', '補充跨科素材樣本。', '訪談講師並維護標籤規則。'])
+      ], [issue('demo-p06', '跨校教材授權範圍尚未整理', '素材有不同重用條件，希望在索引搜尋前辨識可讀範圍。')], '18')
+  ];
+})();
+</script><script>/* Local talent intake editor. The host provides the App persistence and modal API. */
+(() => {
+  'use strict';
+
+  const sections = ['profile', 'cases', 'pains', 'consents'];
+  const sectionNames = ['人才資料', '最佳實踐', '未解決痛點', '授權與提交'];
+  const industries = ['教育', '金融', '零售', '醫療健康', '製造', '資訊科技', '專業服務', '媒體與創意', '物流與運輸', '餐飲與旅遊', '地產與建築', '公共服務'];
+  const stages = ['研發與設計', '採購與供應', '生產與營運', '市場推廣', '銷售與商務', '客戶服務', '財務與行政', '人力資源', '教學與培訓', '數據分析'];
+  const app = () => window.App;
+  const uid = () => app().uid();
+  const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  let session;
+
+  function emptyCase() {
+    return { id:uid(), title:'', stage:'', scene:'', pain:'', workflow:'', metric:'', before:'', after:'', unit:'', tools:[], effects:'', remaining:'', adaptation:'', product:'', next:'', role:'', materials:[] };
+  }
+  function blank() {
+    const now = new Date().toISOString();
+    return { id:uid(), status:'draft', name:'', company:'', job:'', contact:'', languages:[], industry:'', secondaryIndustry:'', specialty:'', years:'', aiYears:'', consents:{storage:false,seminar:false,public:false}, cases:[], pains:[], createdAt:now, updatedAt:now };
+  }
+  function style() {
+    if (document.getElementById('intake-design')) return;
+    const el = document.createElement('style');
+    el.id = 'intake-design';
+    el.textContent = `
+    .it-editor{--it-ink:#202c3c;--it-muted:#627080;--it-line:#dfe4e7;--it-accent:#b74c36;color:var(--it-ink);font:14px/1.55 "Inter","Microsoft JhengHei",sans-serif;min-width:0}
+    .it-editor *{box-sizing:border-box}.it-editor button,.it-editor input,.it-editor select,.it-editor textarea{font:inherit}
+    .it-editor button{cursor:pointer;color:inherit}.it-tabs{display:flex;gap:3px;padding:4px;border:1px solid var(--it-line);border-radius:12px;background:#f4f5f5;overflow-x:auto}
+    .it-tab{flex:1;white-space:nowrap;background:transparent;border:0;padding:9px 8px;color:var(--it-muted);border-radius:8px;font-weight:600!important}
+    .it-tab[aria-current=step]{background:#fff;box-shadow:0 1px 4px #26344524;color:var(--it-ink)}.it-num{font:11px/1.25 "IBM Plex Mono",monospace;color:var(--it-muted);margin-right:5px}
+    .it-tab[aria-current=step] .it-num{color:var(--it-accent)}.it-pane{padding:23px 1px 12px}.it-pane h3,.it-pane h4{color:var(--it-ink);margin:0}.it-pane h3{font-size:21px;font-weight:740;letter-spacing:-.04em}
+    .it-desc,.it-hint{color:var(--it-muted);margin:4px 0 16px}.it-hint{font-size:12px;margin:4px 0}
+    .it-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 16px}.it-field{display:flex;flex-direction:column;align-items:stretch;gap:5px;color:var(--it-ink);font-size:13px;font-weight:600;min-width:0}
+    .it-field input,.it-field textarea,.it-field select{width:100%;min-width:0;background:white;color:var(--it-ink);border:1px solid #cfd6dc;border-radius:7px;padding:9px 11px;min-height:40px;font-size:14px;line-height:1.55;font-weight:400}
+    .it-field textarea{resize:vertical;min-height:76px}.it-field :is(input,textarea)::placeholder{color:#788492}.it-editor :focus-visible{outline:2px solid #b7533e;outline-offset:2px}
+    .it-wide{grid-column:1/-1}.it-required{color:#a74432}.it-langs,.it-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.it-langs label{display:flex;align-items:center;gap:5px;border:1px solid var(--it-line);padding:6px 10px;border-radius:6px;color:var(--it-ink);font-weight:500;cursor:pointer}
+    .it-editor input[type=checkbox]{accent-color:var(--it-ink);min-height:auto;width:16px;height:16px;margin:0;flex:0 0 auto}
+    .it-foot{border-top:1px solid var(--it-line);padding:14px 0 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .it-btn,.it-action,.it-icon{border:1px solid #d5dbe0;border-radius:7px;background:white;padding:8px 13px;font-weight:600!important;line-height:1.45!important}
+    .it-btn:hover,.it-action:hover,.it-icon:hover{background:#f6f7f7}.it-primary{background:var(--it-ink);color:white!important;border-color:var(--it-ink)}.it-primary:hover{background:#364558}.it-action{font-size:12px!important;padding:6px 10px}
+    .it-remove{font-size:12px!important;color:#8f4c42!important}.it-group{border:0;border-top:1px solid var(--it-line);padding:15px 0 0;margin:18px 0 0;min-width:0}
+    .it-group>h4{font-size:15px;letter-spacing:-.02em;margin:0 0 10px}.it-strip{display:flex;align-items:stretch;overflow-x:auto;gap:8px;padding:3px 2px 9px;scrollbar-width:thin}
+    .it-case-card{flex:0 0 167px;min-width:0;display:grid;gap:3px;text-align:left;border:1px solid var(--it-line);border-radius:9px;background:#fff;padding:10px 12px}
+    .it-case-card[aria-pressed=true]{border-color:#b85d47;background:#fdf5f1;box-shadow:inset 3px 0 #c86a50}.it-case-card small{font:11px/1.5 "IBM Plex Mono","Microsoft JhengHei",sans-serif;color:var(--it-muted)}
+    .it-case-card b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px}.it-add-card{flex:0 0 105px;border:1px dashed #aeb8c1;background:#fafafa;border-radius:9px;padding:10px;min-height:52px}
+    .it-tools{display:grid;gap:8px}.it-tool{display:grid;grid-template-columns:minmax(80px,1fr) minmax(76px,.5fr) auto;align-items:end;gap:8px}.it-metrics{display:grid;grid-template-columns:1.2fr 1fr 1fr .8fr;gap:8px}
+    .it-line{display:flex;align-items:center;justify-content:space-between;gap:8px}.it-row-pain,.it-permit{border:1px solid var(--it-line);padding:14px;border-radius:9px;margin:0 0 10px;background:#fff}
+    .it-row-pain>.it-line{margin-bottom:10px}.it-permit{display:flex;align-items:flex-start;gap:11px;cursor:pointer}.it-permit input{margin-top:3px!important}.it-permit span{display:block}.it-permit small{display:block;color:var(--it-muted);margin-top:3px}
+    .it-no-items{border:1px dashed #cfd5da;background:#fafbfb;text-align:center;border-radius:9px;padding:24px 12px;margin:12px 0;color:var(--it-muted)}
+    .it-files{display:grid;gap:6px}.it-file{min-width:0;display:flex;align-items:center;gap:9px}.it-file span{overflow-wrap:anywhere;flex:1}.it-file img{max-width:55px;max-height:40px;border-radius:4px;object-fit:contain}.it-file input{max-width:100%}
+    .it-alert{margin:0 0 10px;padding:9px 11px;border-radius:7px;color:#8d3426;background:#fff1ec}.it-alert:empty{display:none}
+    .it-review{display:flex;align-items:center;flex-wrap:wrap;gap:7px 13px;background:#f3f5f5;padding:12px 14px;border-radius:8px;margin:13px 0 15px}.it-review span{font-size:13px;color:var(--it-muted)}
+    .it-upload input{width:1px;height:1px;opacity:0;position:absolute}.it-upload{position:relative;cursor:pointer}.it-upload:focus-within{outline:2px solid #b7533e}
+    .it-shortcuts{font-size:11px;color:var(--it-muted);margin-top:10px}.it-editor kbd{font-family:inherit;background:#f4f5f5;border:1px solid #d9dfe2;border-radius:3px;padding:0 3px}
+    @media(max-width:620px){.it-grid,.it-tool{grid-template-columns:1fr 1fr}.it-metrics{grid-template-columns:1fr 1fr}.it-num{display:none}.it-tab{padding:8px 6px;font-size:12px!important}.it-pane{padding-top:17px}.it-tab:first-child{margin-left:0}.it-foot{position:static}}
+    @media(max-width:440px){.it-grid{grid-template-columns:minmax(0,1fr)}.it-btn{padding:8px 9px;font-size:13px!important}.it-foot{align-items:flex-start}.it-tab{font-size:11px!important;padding:8px 3px}}
+    `;
+    document.head.append(el);
+  }
+
+  function open(id, focusSection = 'profile') {
+    const record = id && app().records().find(r => r.id === id);
+    if (id && !record) return app().toast('找不到這份人才紀錄。');
+    const data = record ? JSON.parse(JSON.stringify(record)) : blank();
+    data.cases ||= []; data.pains ||= []; data.languages ||= [];
+    data.consents = { storage:false, seminar:false, public:false, ...data.consents };
+    data.cases.forEach(c => { c.tools ||= []; c.materials ||= []; });
+    style();
+    const container = app().openModal(record ? '編輯人才紀錄' : '新增人才紀錄', '<div class="it-editor"></div>');
+    const root = container.querySelector('.it-editor') || container;
+    session = { data, root, section:Math.max(0,sections.indexOf(focusSection)), active:0, dirty:false, loading:false, saving:false, error:'' };
+    root.addEventListener('input', update);
+    root.addEventListener('change', change);
+    root.addEventListener('click', click);
+    root.addEventListener('keydown', shortcuts);
+    paint();
+  }
+  function options(items, current) {
+    return items.map(([v,l]) => '<option value="'+escape(v)+'"'+(v === current?' selected':'')+'>'+escape(l)+'</option>').join('');
+  }
+  function field(label, key, obj, settings={}) {
+    const { scope='record', wide=false, placeholder='', type='text', required=false, list='', ix=null, choices=null } = settings;
+    const attrs = ' data-it-field="'+key+'" data-scope="'+scope+'"'+(ix===null?'':' data-ix="'+ix+'"')+' aria-label="'+escape(label)+'"'+(required?' aria-required="true"':'');
+    const value = escape(obj[key]);
+    const hint = placeholder ? ' placeholder="'+escape(placeholder)+'"' : '';
+    let control;
+    if (choices) control = '<select'+attrs+'>'+options(choices,obj[key])+'</select>';
+    else if (type==='area') control='<textarea rows="2"'+attrs+hint+'>'+value+'</textarea>';
+    else control = '<input type="'+type+'"'+attrs+hint+' value="'+value+'"'+(list?' list="'+list+'"':'')+(type==='number'?' min="0" step="0.1"':'')+'>';
+    return '<label class="it-field'+(wide?' it-wide':'')+'"><span>'+label+(required?' <b class="it-required">*</b>':'')+'</span>'+control+'</label>';
+  }
+  function group(title, html) {return '<section class="it-group"><h4>'+title+'</h4>'+html+'</section>';}
+  function action(cmd,txt,extra='',attrs='') {return '<button type="button" class="it-action '+extra+'" data-action="'+cmd+'" '+attrs+'>'+txt+'</button>';}
+  function profile() {
+    const r=session.data;
+    const languages=['中文','英文','粵語',...r.languages.filter(l=>!['中文','英文','粵語'].includes(l))];
+    const langs=languages.map(l=>'<label><input type="checkbox" data-language="'+escape(l)+'"'+(r.languages.includes(l)?' checked':'')+'>'+escape(l)+'</label>').join('');
+    return '<h3>人才資料</h3><p class="it-desc">記錄專家的聯絡方式與行業背景。<span class="it-required">*</span> 為提交時必填。</p><div class="it-grid">'+
+      field('姓名','name',r,{required:true,placeholder:'輸入姓名'})+field('聯繫方式','contact',r,{placeholder:'電郵、電話或其他聯絡方式'})+
+      field('公司／機構','company',r,{placeholder:'公司或機構名稱'})+field('職位','job',r,{placeholder:'例如：營運經理'})+
+      '<div class="it-field it-wide"><span>工作語言</span><div class="it-langs">'+langs+'</div></div></div>'+
+      group('行業與年資','<div class="it-grid">'+field('主要行業','industry',r,{list:'it-industries',required:true,placeholder:'選擇或輸入行業'})+
+      field('副行業','secondaryIndustry',r,{list:'it-industries',placeholder:'選擇或輸入行業'})+field('細分領域','specialty',r,{wide:true,placeholder:'例如：保險理賠、供應鏈管理'})+
+      field('工作年資（年）','years',r,{type:'number',placeholder:'例如：8'})+field('AI 相關工作年資（年）','aiYears',r,{type:'number',placeholder:'例如：2.5'})+'</div>')+
+      '<datalist id="it-industries">'+[...new Set([...app().records().flatMap(row=>[row.industry,row.secondaryIndustry]).filter(Boolean),...industries])].map(v=>'<option value="'+escape(v)+'"></option>').join('')+'</datalist>';
+  }
+  function caseBody(c) {
+    const f=(label,key,settings={})=>field(label,key,c,{scope:'case',...settings});
+    const toolRows=c.tools.map((t,i)=>'<div class="it-tool">'+
+      field('工具名稱','name',t,{scope:'tool',ix:i,placeholder:'例如：Copilot'})+
+      field('工具來源','source',t,{scope:'tool',ix:i,choices:[['','請選擇'],['官方','官方'],['第三方','第三方'],['自研','自研'],...(!t.source||['官方','第三方','自研'].includes(t.source)?[]:[[t.source,t.source]])]})+
+      action('delete-tool','移除','it-remove','data-ix="'+i+'" aria-label="移除工具 '+(i+1)+'"')+'</div>').join('');
+    const materials=c.materials.map((m,i)=>'<div class="it-file">'+(safeImage(m.url)?'<img src="'+escape(m.url)+'" alt="附件縮圖">':'')+
+      '<span>'+escape(m.name || m.url || '材料連結')+'</span>'+action('delete-file','移除','it-remove','data-ix="'+i+'"')+'</div>').join('');
+    return '<div class="it-grid">'+f('案例名稱','title',{wide:true,required:true,placeholder:'例如：用 AI 比對客戶來函與理賠條款'})+
+      f('經營環節','stage',{list:'it-stages',placeholder:'選擇或輸入環節'})+f('操作場景','scene',{placeholder:'例如：客服回覆、理賠審核'})+
+      f('原有痛點','pain',{type:'area',wide:true,placeholder:'原本的流程遇到什麼困難？'})+f('解決過程／工作流','workflow',{type:'area',wide:true,placeholder:'說明輸入資料、操作步驟及人工覆核環節'})+'</div>'+
+      group('前後數據比較','<div class="it-metrics">'+f('指標','metric',{placeholder:'單宗處理時間'})+f('導入前','before',{placeholder:'45'})+f('導入後','after',{placeholder:'12'})+f('單位','unit',{placeholder:'分鐘'})+'</div>')+
+      group('AI 工具及來源','<div class="it-tools">'+toolRows+'<div>'+action('add-tool','＋ 新增工具')+'</div></div>')+
+      group('成效與延伸應用','<div class="it-grid">'+f('實際效果','effects',{type:'area'})+f('剩餘問題','remaining',{type:'area'})+
+      f('改造與適配','adaptation',{type:'area',placeholder:'其他行業或企業如何採用？'})+f('自研產品化構想','product',{type:'area',placeholder:'如仍屬構思，可註明待驗證'})+
+      f('下一步','next',{type:'area'})+f('本人角色及貢獻','role',{type:'area'})+'</div>')+
+      group('補充材料／圖片','<div class="it-files">'+materials+'<div class="it-controls"><label class="it-action it-upload">＋ 加入圖片<input type="file" data-upload multiple accept="image/png,image/jpeg,image/webp,image/gif" aria-label="加入圖片"></label>'+
+      action('add-url','＋ 材料連結')+'</div><small class="it-hint">圖片儲存於這部裝置，每張上限 600 KB。較大的檔案可填寫連結。</small><div class="it-link-entry" hidden><label class="it-field">材料網址<input type="url" data-new-url placeholder="https://"></label>'+
+      action('confirm-url','加入連結')+'</div></div>')+
+      '<div class="it-group">'+action('delete-case','移除此案例','it-remove')+'</div><datalist id="it-stages">'+stages.map(v=>'<option value="'+v+'"></option>').join('')+'</datalist>';
+  }
+  function safeImage(url) {return /^data:image\/(png|jpeg|webp|gif);base64,[a-z0-9+/=\s]+$/i.test(url||'');}
+  function cases() {
+    const {data:r,active}=session;
+    return '<h3>最佳實踐</h3><p class="it-desc">每項實踐獨立成卡，點選卡片即可切換編輯。</p><div class="it-strip" aria-label="實踐卡片">'+r.cases.map((c,i)=>'<button type="button" class="it-case-card" data-action="select-case" data-ix="'+i+'" aria-pressed="'+(i===active)+'"><small>案例 '+String(i+1).padStart(2,'0')+'</small><b>'+escape(c.title||'未命名案例')+'</b></button>').join('')+
+      '<button type="button" class="it-add-card" data-action="add-case">＋ 新增案例</button></div>'+
+      (r.cases.length?caseBody(r.cases[active]):'<div class="it-no-items">新增第一個案例，記錄 AI 如何應用於實際工作。</div>')+
+      '<div class="it-shortcuts"><kbd>Alt</kbd> + <kbd>N</kbd> 新增案例　<kbd>Alt</kbd> + <kbd>←</kbd> / <kbd>→</kbd> 切換案例</div>';
+  }
+  function pains() {
+    const r=session.data;
+    return '<h3>未解決痛點</h3><p class="it-desc">每個痛點可獨立記錄，也可關聯一項最佳實踐。</p>'+
+      r.pains.map((p,i)=>'<section class="it-row-pain"><div class="it-line"><strong>痛點 '+String(i+1).padStart(2,'0')+'</strong>'+action('delete-pain','移除','it-remove','data-ix="'+i+'"')+'</div><div class="it-grid">'+
+        field('痛點名稱','title',p,{scope:'pain',ix:i,required:true,placeholder:'例如：非標準文件難以辨識'})+
+        field('關聯案例','caseId',p,{scope:'pain',ix:i,choices:[['','獨立痛點'],...r.cases.map((c,j)=>[c.id,c.title||'未命名案例 '+(j+1)])]})+
+        field('問題描述','description',p,{scope:'pain',ix:i,wide:true,type:'area',placeholder:'說明發生場景、受影響對象及目前的限制'})+'</div></section>').join('')+
+      (!r.pains.length?'<div class="it-no-items">尚未記錄未解決痛點。</div>':'')+action('add-pain','＋ 新增痛點');
+  }
+  function consents() {
+    const r=session.data;
+    const permission=(key,label,info)=>'<label class="it-permit"><input type="checkbox" data-consent="'+key+'"'+(r.consents[key]?' checked':'')+'><span><strong>'+label+'</strong><small>'+info+'</small></span></label>';
+    return '<h3>授權與提交</h3><p class="it-desc">請逐項確認本次採集用途。提交後可在這部裝置的演示後台查看。</p>'+
+      '<div class="it-review"><b>'+escape(r.name||'未填姓名')+'</b><span>'+escape(r.industry||'未填主要行業')+'</span><span>'+r.cases.length+' 個案例</span><span>'+r.pains.length+' 個痛點</span></div>'+
+      permission('storage','同意人才資料入庫 <b class="it-required">*</b>','同意於本機保存所填資料，供人才庫內部檢視及行業彙總。')+
+      permission('seminar','願意接受研討會邀請','可透過所填聯繫方式聯絡我，討論研討會參與安排。')+
+      permission('public','同意對外公開案例摘要','公開範圍限案例摘要。姓名、聯繫方式及補充材料僅供內部檢視。此原型只記錄意向。')+
+      '<p class="it-hint">草稿與已提交資料均儲存在目前瀏覽器。伺服器同步、證書評級及商業化機制尚待落實。</p>';
+  }
+  function paint(focusField, focusIx) {
+    const s=session;
+    const tabs=sections.map((key,i)=>'<button type="button" class="it-tab" data-action="tab" data-ix="'+i+'"'+(i===s.section?' aria-current="step"':'')+'><span class="it-num">0'+(i+1)+'</span>'+sectionNames[i]+'</button>').join('');
+    const footer='<div class="it-foot"><button type="button" class="it-btn" data-action="save">儲存草稿</button><div class="it-controls">'+(s.section>0?'<button type="button" class="it-btn" data-action="back">上一步</button>':'')+
+      '<button type="button" class="it-btn it-primary" data-action="'+(s.section===3?'submit':'next')+'">'+(s.section===3?'提交人才紀錄':'下一步 →')+'</button></div></div>'+
+      '<div class="it-shortcuts"><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>S</kbd> 儲存草稿</div>';
+    s.root.innerHTML='<nav class="it-tabs" aria-label="表單章節">'+tabs+'</nav><div class="it-pane">'+[profile,cases,pains,consents][s.section]()+'</div><div class="it-alert" role="alert">'+escape(s.error)+'</div>'+footer;
+    if(s.section===1) s.root.querySelector('.it-case-card[aria-pressed="true"]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+    if(focusField) {
+      const target=s.root.querySelector('[data-it-field="'+focusField+'"]'+(focusIx===undefined?'':'[data-ix="'+focusIx+'"]')) || s.root.querySelector('[data-consent="'+focusField+'"]');
+      target?.focus();
+    }
+  }
+  function setError(msg) {
+    session.error=msg;
+    const el=session.root.querySelector('.it-alert');
+    if(el){el.textContent=msg;if(msg)el.scrollIntoView({block:'nearest'});}
+  }
+  function update(ev) {
+    const t=ev.target,s=session;if(!s.root.contains(t))return;
+    const c=s.data.cases[s.active];
+    if(t.dataset.consent) s.data.consents[t.dataset.consent]=t.checked;
+    else if(t.dataset.language) {
+      const v=t.dataset.language;
+      s.data.languages=s.data.languages.filter(l=>l!==v);
+      if(t.checked)s.data.languages.push(v);
+    } else if(t.dataset.itField) {
+      const obj=({record:s.data,case:c,pain:s.data.pains[t.dataset.ix],tool:c?.tools[t.dataset.ix]})[t.dataset.scope];
+      if(!obj)return;
+      obj[t.dataset.itField]=t.value;
+      if(t.dataset.scope==='case'&&t.dataset.itField==='title')s.root.querySelector('.it-case-card[aria-pressed="true"] b').textContent=t.value||'未命名案例';
+    } else return;
+    s.dirty=true;
+    if(s.error)setError('');
+  }
+  async function change(ev) {
+    if(!ev.target.matches('[data-upload]')){update(ev);return;}
+    const input=ev.target,s=session,c=s.data.cases[s.active],files=Array.from(input.files);
+    if(!files.length || !c)return;
+    const tooBig=files.find(f=>f.size>600*1024||!/^image\/(jpeg|png|gif|webp)$/i.test(f.type));
+    if(tooBig){setError('請使用 600 KB 以內的 PNG、JPEG、GIF 或 WebP 圖片。');input.value='';return;}
+    s.loading=true;
+    try {
+      const materials=await Promise.all(files.map(f=>new Promise((res,rej)=>{
+        const reader=new FileReader();reader.onload=()=>res({name:f.name,url:reader.result});reader.onerror=rej;reader.readAsDataURL(f);
+      })));
+      if(session!==s||!s.root.isConnected)return;
+      c.materials.push(...materials);s.dirty=true;s.error='';paint();
+    } catch {if(session===s)setError('無法讀取圖片，請重新選擇檔案。');}
+    finally{s.loading=false;}
+  }
+  function addCase() {
+    session.data.cases.push(emptyCase());session.active=session.data.cases.length-1;session.section=1;session.dirty=true;session.error='';paint('title');
+  }
+  function selectSection(ix) {
+    session.section=Math.max(0,Math.min(3,ix));session.error='';paint();
+    session.root.querySelector('.it-tab[aria-current="step"]').focus({preventScroll:true});
+    session.root.scrollIntoView({block:'start'});
+  }
+  function click(ev) {
+    const b=ev.target.closest('[data-action]');if(!b||!session.root.contains(b))return;
+    const cmd=b.dataset.action,ix=Number(b.dataset.ix),s=session,r=s.data,c=r.cases[s.active];
+    if(s.loading || s.saving)return;
+    if(cmd==='tab')return selectSection(ix);
+    if(cmd==='next'||cmd==='back')return selectSection(s.section+(cmd==='next'?1:-1));
+    if(cmd==='save'||cmd==='submit')return persist(cmd==='submit');
+    if(cmd==='add-case')return addCase();
+    if(cmd==='select-case'){s.active=ix;s.error='';paint();s.root.querySelector('.it-case-card[aria-pressed="true"]').focus();return;}
+    if(cmd==='add-url'){const entry=s.root.querySelector('.it-link-entry');entry.hidden=false;entry.querySelector('input').focus();return;}
+    if(cmd==='confirm-url'){
+      const input=s.root.querySelector('[data-new-url]');let url;
+      try{url=new URL(input.value.trim());if(!['https:','http:'].includes(url.protocol))throw Error();}catch{setError('請輸入以 https:// 或 http:// 開頭的材料網址。');input.focus();return;}
+      c.materials.push({name:url.href,url:url.href});
+    }
+    if(cmd==='delete-case') {
+      if(!confirm('移除此案例？已關聯的痛點會保留為獨立痛點。'))return;
+      r.pains.forEach(p=>{if(p.caseId===c.id)p.caseId='';});
+      r.cases.splice(s.active,1);s.active=Math.max(0,Math.min(s.active,r.cases.length-1));
+    }
+    if(cmd==='add-pain'){r.pains.push({id:uid(),title:'',description:'',caseId:''});s.dirty=true;s.error='';paint('title',r.pains.length-1);return;}
+    if(cmd==='delete-pain'){if(!confirm('移除此痛點？'))return;r.pains.splice(ix,1);}
+    if(cmd==='add-tool'){c.tools.push({name:'',source:''});s.dirty=true;s.error='';paint('name',c.tools.length-1);return;}
+    if(cmd==='delete-tool')c.tools.splice(ix,1);
+    if(cmd==='delete-file')c.materials.splice(ix,1);
+    s.dirty=true;s.error='';paint();
+  }
+  function shortcuts(ev) {
+    if(ev.isComposing||session.loading||session.saving)return;
+    const k=ev.key.toLowerCase(), s=session;
+    if((ev.ctrlKey||ev.metaKey)&&k==='s'){ev.preventDefault();persist(false);return;}
+    if(!ev.altKey||s.section!==1)return;
+    if(k==='n'){ev.preventDefault();addCase();}
+    if(['arrowleft','arrowright'].includes(k)&&s.data.cases.length) {
+      ev.preventDefault();s.active=(s.active+(k==='arrowright'?1:-1)+s.data.cases.length)%s.data.cases.length;paint('title');
+    }
+  }
+  function validation() {
+    const r=session.data;
+    if(!String(r.name??'').trim())return [0,'name','請填寫人才姓名。'];
+    if(!String(r.industry??'').trim())return [0,'industry','請填寫主要行業。'];
+    for(const key of ['years','aiYears'])if(r[key]!==''&&r[key]!=null&&(!Number.isFinite(Number(r[key]))||Number(r[key])<0))return [0,key,'年資必須為零或正數。'];
+    for(const [i,c] of r.cases.entries()) {
+      if(!String(c.title??'').trim()){session.active=i;return [1,'title','請填寫案例 '+(i+1)+' 的名稱，或移除空白案例。'];}
+      const t=c.tools.findIndex(tool=>!String(tool.name??'').trim()||!tool.source);
+      if(t>=0){session.active=i;return [1,c.tools[t].name?'source':'name','請補上工具名稱及來源，或移除空白工具。',t];}
+    }
+    const p=r.pains.findIndex(p=>!String(p.title??'').trim());
+    if(p>=0)return [2,'title','請填寫痛點 '+(p+1)+' 的名稱，或移除空白痛點。',p];
+    if(!r.consents.storage)return [3,'storage','提交前，請確認是否同意人才資料入庫。'];
+    return null;
+  }
+  async function persist(submit) {
+    const s=session;if(s.saving||s.loading)return;
+    if(submit) {
+      const issue=validation();if(issue){s.section=issue[0];s.error=issue[2];paint(issue[1],issue[3]);app().toast(issue[2]);return;}
+    }
+    if(!submit && s.data.status==='submitted' && !confirm('將已提交的紀錄轉為草稿？再次提交後會重新納入報告。'))return;
+    s.saving=true;
+    try{
+      const snapshot=JSON.parse(JSON.stringify(s.data));
+      snapshot.updatedAt=new Date().toISOString();snapshot.status=submit?'submitted':'draft';
+      for(const key of ['years','aiYears'])if(snapshot[key]!==''&&snapshot[key]!=null&&Number.isFinite(Number(snapshot[key])))snapshot[key]=Number(snapshot[key]);
+      const result=await app().save(snapshot);
+      if(result===false)throw Error('save');
+      s.dirty=false;app().close();app().rerender();app().toast(submit?'已提交，可在演示後台查看。':'草稿已儲存在這部裝置。');
+    }catch{setError('未能儲存。請確認瀏覽器允許本機儲存，或減少圖片後重試。');}
+    finally{s.saving=false;}
+  }
+  window.Intake={open,newRecord:()=>open(),hasUnsavedChanges:()=>Boolean(session?.root.isConnected&&session.dirty)};
+})();
+</script><script>(() => {
+  'use strict';
+
+  const app = () => window.App;
+  const esc = value => app().escape(String(value ?? ''));
+  const list = value => Array.isArray(value) ? value : [];
+  const label = value => String(value ?? '').trim() || '未填寫';
+  const icon = (name, size = 18) => app().icon?.(name, size) || '';
+  const unique = values => [...new Set(values.map(value => String(value ?? '').trim()).filter(Boolean))].sort((a,b) => a.localeCompare(b, 'zh-Hant'));
+  const submitted = record => record.status === 'submitted';
+  const statusText = record => submitted(record) ? '已提交' : '草稿';
+  const owners = records => unique(records.map(record => record.id)).length;
+  const casesOf = records => records.flatMap(person => list(person.cases).map(item => ({person, item})));
+  const painsOf = records => records.flatMap(person => list(person.pains).map(item => ({person, item})));
+  const allRecords = () => list(app().records());
+  const caseFor = (person, item) => item.caseId ? list(person.cases).find(c => c.id === item.caseId) : null;
+  const toolNames = item => unique(list(item?.tools).map(tool => tool.name));
+  const showTools = item => list(item?.tools).filter(tool => tool.name).map(tool => tool.name + (tool.source ? '（' + tool.source + '）' : '')).join('、');
+  const grouped = {industry:'主行業', scene:'場景', tool:'工具', pain:'痛點'};
+  const titles = {cases:'最佳實踐', pains:'未解決痛點', report:'行業報告', export:'匯出資料'};
+  const intros = {cases:'按人才、行業、場景及工具查閱實踐紀錄。', pains:'查閱待解決的行業問題及其關聯案例。', report:'依已提交的人才及案例，即時整理樣本概況。', export:'選擇資料範圍及檔案格式，下載本機紀錄。'};
+  const blankQuery = () => ({q:'',industry:'',scene:'',tool:'',status:'all',relation:''});
+  let query = blankQuery(), reportIndustry = '', groupBy = 'industry';
+
+  function styles() {
+    if (document.getElementById('report-view-style')) return;
+    const css = document.createElement('style');
+    css.id = 'report-view-style';
+    css.textContent = `
+      .rv,.rv-modal {--ri:#182d34;--rm:#627276;--rb:#dce2df;--rw:#fff;--ra:#c8533b;--rp:#fcf0e9;--rf:#f6f8f5;color:var(--ri);font:inherit;line-height:1.55;min-width:0}
+      .rv *,.rv-modal *{box-sizing:border-box}.rv h1,.rv h2,.rv h3,.rv p,.rv-modal h3,.rv-modal p{margin:0}
+      .rv button,.rv input,.rv select,.rv-modal button,.rv-modal select{font:inherit}
+      .rv button,.rv-modal button{cursor:pointer}
+      .rv-head{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px}.rv-head h1{font-size:clamp(27px,3.4vw,39px);line-height:1.28;letter-spacing:-.045em;font-weight:780}.rv-head p,.rv-sub{color:var(--rm);font-size:14px;margin-top:7px}
+      .rv-action,.rv-main,.rv-link,.rv-group button,.rv-clear{border:0;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:8px;white-space:nowrap;line-height:1.4}
+      .rv .rv-action,.rv-modal .rv-action{background:white;border:1px solid var(--rb);padding:9px 13px;color:var(--ri);font-size:13px;font-weight:650}
+      .rv .rv-main,.rv-modal .rv-main{padding:10px 15px;background:var(--ri);color:white;font-size:14px;font-weight:650;border:0}.rv-action:hover,.rv-main:hover{filter:brightness(.95)}
+      .rv .rv-main:disabled,.rv-modal .rv-main:disabled{opacity:.45;cursor:default}
+      .rv .rv-link,.rv-modal .rv-link,.rv .rv-clear{background:transparent;color:var(--ra);font-size:13px;font-weight:680;padding:5px 0;text-decoration:none}.rv .rv-link:hover,.rv-modal .rv-link:hover{text-decoration:underline}
+      .rv-grid-head{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:17px}.rv-grid-head h2,.rv-box h2{font-size:18px;letter-spacing:-.025em;font-weight:720}.rv-grid-head h2 small{font-size:12px;color:var(--rm);font-weight:550;margin-left:8px;letter-spacing:0}
+      .rv-box{border:1px solid var(--rb);background:var(--rw);border-radius:15px;padding:22px;min-width:0}.rv-box+.rv-box{margin-top:16px}
+      .rv-control{display:flex;flex-wrap:wrap;gap:11px;align-items:end;margin-bottom:20px}
+      .rv-control label,.rv-modal .rv-select,.rv .rv-select{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:12px;color:var(--rm);font-weight:630}.rv-control .rv-search{flex:2 1 210px}.rv-control label:not(.rv-search){flex:1 1 90px}
+      .rv input,.rv select,.rv-modal select{max-width:100%;min-width:0;border:1px solid var(--rb);background:#fff;border-radius:7px;height:39px;padding:0 10px;font-size:13px;color:var(--ri)}.rv input::placeholder{color:#778385}.rv :focus-visible,.rv-modal :focus-visible{outline:2px solid var(--ra);outline-offset:2px}
+      .rv-list{display:grid;gap:0}.rv-row{display:grid;grid-template-columns:minmax(180px,1fr) minmax(110px,21%) 87px;gap:15px;align-items:center;padding:17px 0;border-top:1px solid var(--rb)}
+      .rv-row h3{font-size:16px;font-weight:700;overflow-wrap:anywhere}.rv-row p{font-size:13px;color:var(--rm);margin-top:4px;overflow-wrap:anywhere}.rv-row .rv-crumb{font-size:12px;margin-top:6px}.rv-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.rv-tag{display:inline-flex;align-items:center;font-size:11px;font-weight:620;color:#4d625d;line-height:1.45;border-radius:4px;padding:3px 7px;background:#edf3ee;overflow-wrap:anywhere;max-width:100%}.rv-tag.warm{background:var(--rp);color:#9c4631}.rv .rv-person{text-align:left;color:var(--ri);padding:0;background:transparent;border:0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#bcc6c1;font-weight:600;font-size:13px;overflow-wrap:anywhere}
+      .rv-empty{text-align:center;background:var(--rf);border:1px dashed var(--rb);padding:34px 12px;border-radius:10px;color:var(--rm);font-size:14px}
+      .rv-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.rv-stat{border:1px solid var(--rb);background:var(--rw);border-radius:12px;padding:16px}.rv-stat span{font-size:13px;color:var(--rm)}.rv-stat strong{display:block;font:700 33px/1.35 'DM Sans',sans-serif;letter-spacing:-.06em;color:var(--ri)}
+      .rv-group{display:flex;flex-wrap:wrap;gap:4px;margin:15px 0}.rv-group button{font-size:12px;padding:7px 12px;background:var(--rf);color:var(--rm);border:1px solid transparent}.rv-group button[aria-pressed=true]{background:var(--rp);color:#9d442f;border-color:#f1cbbf}.rv-tablewrap{overflow:auto}.rv-table{width:100%;border-collapse:collapse;font-size:13px}.rv-table th,.rv-table td{text-align:right;border-top:1px solid var(--rb);padding:10px 6px;white-space:nowrap}.rv-table th{font-size:12px;color:var(--rm);font-weight:600}.rv-table th:first-child,.rv-table td:first-child{text-align:left;max-width:320px;white-space:normal;overflow-wrap:anywhere}
+      .rv-summary{background:var(--ri);border-radius:14px;color:white;padding:20px 24px}.rv-summary h2{font-size:18px;margin:0 0 6px;color:white}.rv-summary p{font-size:14px;color:#e5eeea}
+      .rv-notes{margin:17px 0 0;font-size:12px;line-height:1.6;color:var(--rm)}.rv-mini{list-style:none;padding:0;margin:8px 0 0}.rv-mini li{padding:11px 0;border-top:1px solid var(--rb);font-size:14px}.rv-mini li small{display:block;color:var(--rm);font-size:12px}.rv-modal .rv-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.rv-fields div{border:1px solid var(--rb);border-radius:9px;padding:10px 12px;overflow-wrap:anywhere}.rv-fields dt{color:var(--rm);font-size:12px;margin-bottom:4px}.rv-fields dd{margin:0;font-size:14px;white-space:pre-wrap}.rv-full{grid-column:1/-1}.rv-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
+      .rv-export{display:grid;gap:12px}.rv-export .rv-fmt{display:flex;align-items:flex-start;gap:11px;padding:13px 15px;border:1px solid var(--rb);border-radius:10px;cursor:pointer}.rv-fmt:has(input:checked){border-color:var(--ra);background:var(--rp)}.rv-export input[type=radio]{width:16px;height:16px;margin:4px 0;accent-color:var(--ra)}.rv-fmt strong{font-size:14px;display:block}.rv-fmt small{color:var(--rm);font-size:12px}.rv-export .rv-select{max-width:320px}.rv-download-note{font-size:12px;color:var(--rm);line-height:1.65}.rv-modal a{color:var(--ra)}
+      @media(max-width:720px){.rv-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.rv-box{padding:15px}.rv-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.rv-row>div:first-child{grid-column:1/-1}.rv-row .rv-action{justify-self:end}.rv-head{align-items:flex-start}.rv-head .rv-action{padding:8px}.rv-modal .rv-fields{grid-template-columns:minmax(0,1fr)}.rv .rv-search{flex-basis:100%}.rv-head p{font-size:13px}}
+    `;
+    document.head.appendChild(css);
+  }
+
+  const opts = (values, selected, all) => (all === undefined ? '' : '<option value="">' + esc(all) + '</option>') +
+    values.map(entry => {
+      const [value, text] = Array.isArray(entry) ? entry : [entry, entry];
+      return '<option value="' + esc(value) + '"' + (value === selected ? ' selected' : '') + '>' + esc(text) + '</option>';
+    }).join('');
+
+  function head(mode) {
+    return '<header class="rv-head"><div><h1>' + titles[mode] + '</h1><p>' + intros[mode] + '</p></div>' +
+      (mode === 'export' ? '' : '<button type="button" class="rv-action" data-export>' + icon('download',16) + '匯出資料</button>') + '</header>';
+  }
+
+  function attachEntryButtons(container, entries, type) {
+    container.querySelectorAll('[data-person]').forEach(el => el.onclick = () => app().openRecord(entries[Number(el.dataset.person)].person.id));
+    container.querySelectorAll('[data-entry]').forEach(el => el.onclick = () => viewEntry(entries[Number(el.dataset.entry)], type));
+  }
+
+  function materialLink(material) {
+    const name = esc(material.name || '查看材料'), raw = String(material.url || '').trim();
+    if (/^https?:\/\//i.test(raw)) return '<a href="' + esc(raw) + '" rel="noopener noreferrer" target="_blank">' + name + '</a>';
+    if (/^data:(?:image\/(?:png|jpe?g|gif|webp)|application\/pdf);base64,[A-Za-z0-9+/=]+$/i.test(raw))
+      return '<a download="' + name + '" href="' + esc(raw) + '">' + name + '</a>';
+    return name;
+  }
+
+  function viewEntry({person, item}, type) {
+    const related = caseFor(person,item);
+    const keys = type === 'cases' ? [
+      ['主行業',person.industry],['經營環節',item.stage],['操作場景',item.scene],['本人角色及貢獻',item.role],
+      ['原有痛點',item.pain,true],['解決過程及工作流',item.workflow,true],['衡量指標',item.metric],['前後數據',comparison(item)],
+      ['AI 工具及來源',showTools(item),true],['效果',item.effects],['剩餘問題',item.remaining],['改造適配',item.adaptation],
+      ['自研產品化',item.product],['下一步',item.next,true],
+      ['關聯的未解決痛點',list(person.pains).filter(p => p.caseId === item.id).map(p => p.title || '未命名痛點').join('、'),true]
+    ] : [['主行業',person.industry],['資料狀態',statusText(person)],['問題描述',item.description,true],['關聯案例',related?.title || (item.caseId ? '案例已移除' : '獨立痛點'),true]];
+    const materials = list(item.materials).map(materialLink).join('、');
+    const wrap = app().openModal(titles[type] + '詳情', '<div class="rv-modal"><h3>' + esc(item.title || '未命名') + '</h3><p class="rv-sub">' + esc(person.name || '未命名人才') + ' · ' + esc(person.company || '公司未填寫') + '</p><dl class="rv-fields">' +
+      keys.map(([key,val,full]) => '<div' + (full ? ' class="rv-full"' : '') + '><dt>' + key + '</dt><dd>' + esc(label(val)) + '</dd></div>').join('') +
+      (type === 'cases' && materials ? '<div class="rv-full"><dt>補充材料</dt><dd>' + materials + '</dd></div>' : '') +
+      '</dl><div class="rv-footer"><button class="rv-action" type="button" data-owner>查看人才</button>' +
+      (related ? '<button type="button" class="rv-action" data-related>查看關聯案例</button>' : '') + '</div></div>');
+    wrap.querySelector('[data-owner]').onclick = () => app().openRecord(person.id);
+    if (related) wrap.querySelector('[data-related]').onclick = () => viewEntry({person,item:related},'cases');
+  }
+
+  function comparison(item) {
+    const filled = v => v !== '' && v !== null && v !== undefined;
+    if (!filled(item.before) && !filled(item.after)) return '';
+    const format = value => filled(value) ? String(value) + (item.unit || '') : '待填寫';
+    return format(item.before) + ' → ' + format(item.after);
+  }
+
+  function collection(view, mode) {
+    const records = allRecords(), isCase = mode === 'cases';
+    const entries = isCase ? casesOf(records) : painsOf(records);
+    const field = (key,title,values,all) => '<label>' + title + '<select data-key="' + key + '">' + opts(values,query[key],all) + '</select></label>';
+    view.innerHTML = '<div class="rv">' + head(mode) + '<section class="rv-box"><div class="rv-control"><label class="rv-search">關鍵字<input type="search" data-key="q" placeholder="搜尋人才、案例或痛點" value="' + esc(query.q) + '"></label>' +
+      field('industry','行業',unique(records.map(p => p.industry)),'全部行業') +
+      field('scene','場景',unique(casesOf(records).map(e => e.item.scene)),'全部場景') +
+      field('tool','AI 工具',unique(casesOf(records).flatMap(e => toolNames(e.item))),'全部工具') +
+      (isCase ? '' : field('relation','關聯方式',[['linked','關聯案例'],['solo','獨立痛點']],'全部方式')) +
+      field('status','資料狀態',[['submitted','已提交'],['draft','草稿'],['all','所有狀態']]) +
+      '</div><div class="rv-grid-head"><h2>' + (isCase ? '案例清單' : '痛點清單') + '<small data-total aria-live="polite"></small></h2><button type="button" class="rv-clear">重設篩選</button></div><div class="rv-list"></div></section></div>';
+    const draw = () => {
+      const matched = entries.filter(({person,item}) => {
+        const related = isCase ? item : caseFor(person,item);
+        const relatedPains = isCase ? list(person.pains).filter(p => p.caseId === item.id) : [];
+        const haystack = [person.name,person.company,person.industry,item.title,item.description,related?.title,related?.stage,related?.scene,related?.pain,related?.remaining,related?.workflow,showTools(related),...relatedPains.map(p => p.title)].join(' ').toLocaleLowerCase();
+        return (query.status === 'all' || query.status === person.status) && (!query.industry || person.industry === query.industry) &&
+          (!query.scene || related?.scene === query.scene) && (!query.tool || toolNames(related).includes(query.tool)) &&
+          (!query.relation || (query.relation === 'linked' ? !!related : !related)) &&
+          (!query.q.trim() || haystack.includes(query.q.trim().toLocaleLowerCase()));
+      });
+      view.querySelector('[data-total]').textContent = matched.length + ' 筆';
+      const container = view.querySelector('.rv-list');
+      container.innerHTML = matched.length ? matched.map(({person,item},i) => {
+        const related = isCase ? item : caseFor(person,item);
+        const tags = isCase ? toolNames(item) : [related ? '關聯案例' : '獨立痛點'];
+        const subtitle = isCase ? [item.stage,item.scene].filter(Boolean).join(' ／ ') : item.description;
+        return '<article class="rv-row"><div><h3>' + esc(item.title || (isCase ? '未命名案例' : '未命名痛點')) + '</h3>' +
+          (subtitle ? '<p>' + esc(subtitle) + '</p>' : '') + (!isCase && related ? '<p class="rv-crumb">關聯案例 · ' + esc(related.title || '未命名案例') + '</p>' : '') +
+          '<div class="rv-tags">' + tags.map(t => '<span class="rv-tag">' + esc(t) + '</span>').join('') + (!submitted(person) ? '<span class="rv-tag warm">草稿</span>' : '') +
+          '</div></div><div><button type="button" class="rv-person" data-person="' + i + '">' + esc(person.name || '未命名人才') + '</button><p class="rv-crumb">' + esc(person.industry || '行業未填寫') +
+          '</p></div><button type="button" class="rv-action" data-entry="' + i + '">查看' + (isCase ? '案例' : '痛點') + '</button></article>';
+      }).join('') : '<div class="rv-empty">沒有符合條件的紀錄。你可以調整篩選或新增資料。</div>';
+      attachEntryButtons(container,matched,mode);
+    };
+    view.querySelectorAll('[data-key]').forEach(el => el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', () => {query[el.dataset.key] = el.value; draw();}));
+    view.querySelector('.rv-clear').onclick = () => {query = blankQuery(); collection(view,mode);};
+    view.querySelector('[data-export]').onclick = exportData;
+    draw();
+  }
+
+  function breakdown(records) {
+    const groups = new Map();
+    function bucket(key) {
+      const name = label(key);
+      if (!groups.has(name)) groups.set(name,{name,people:new Set(),cases:new Set(),pains:new Set()});
+      return groups.get(name);
+    }
+    records.forEach(person => {
+      const practices = list(person.cases), issues = list(person.pains);
+      const groupNames = c => groupBy === 'industry' ? [label(person.industry)] : groupBy === 'scene' ? [label(c?.scene)] : toolNames(c);
+      if (groupBy === 'industry') bucket(person.industry).people.add(person.id);
+      practices.forEach(c => {
+        if (groupBy === 'pain') return;
+        groupNames(c).forEach(name => {const g = bucket(name); g.people.add(person.id); g.cases.add(c);});
+      });
+      issues.forEach(p => {
+        const c = caseFor(person,p);
+        const names = groupBy === 'pain' ? [label(p.title)] : (groupBy === 'industry' || c) ? groupNames(c) : [];
+        names.forEach(name => {const g = bucket(name);g.people.add(person.id);g.pains.add(p);if (groupBy === 'pain' && c) g.cases.add(c);});
+      });
+    });
+    return [...groups.values()].sort((a,b) => (groupBy === 'pain' ? b.pains.size - a.pains.size : b.cases.size - a.cases.size) || b.people.size-a.people.size || a.name.localeCompare(b.name,'zh-Hant'));
+  }
+
+  function report(view) {
+    const available = allRecords().filter(submitted);
+    const industries = unique(available.map(p => p.industry));
+    if (reportIndustry && !industries.includes(reportIndustry)) reportIndustry = '';
+    const records = available.filter(p => !reportIndustry || p.industry === reportIndustry);
+    const cases = casesOf(records), pains = painsOf(records);
+    const linked = pains.filter(({person,item}) => caseFor(person,item)).length;
+    const paired = cases.filter(({item}) => [item.before,item.after].every(v => v != null && String(v).trim() !== ''));
+    const stats = [[records.length,'已提交人才'],[cases.length,'最佳實踐'],[pains.length,'未解決痛點'],[unique(cases.flatMap(({item}) => toolNames(item))).length,'AI 工具']];
+    const groups = breakdown(records);
+    const method = {industry:'按人才的主行業歸類。',scene:'每個案例依操作場景歸類，已關聯的痛點計入所屬場景。',tool:'每項工具分別計算使用人數及案例數，多工具案例可出現在多組。',pain:'按已登記的未解決痛點標題歸類；案例數只計關聯案例。'}[groupBy];
+    view.innerHTML = '<div class="rv">' + head('report') + '<div class="rv-grid-head"><label class="rv-select">報告範圍<select data-industry>' + opts(industries,reportIndustry,'跨行業總覽') + '</select></label><span class="rv-tag warm">報告雛形</span></div>' +
+      '<section class="rv-summary"><h2>' + esc(reportIndustry || '跨行業') + '實踐觀察</h2><p>' + (records.length ? '共收錄 ' + owners(records) + ' 位人才的 ' + cases.length + ' 個實踐案例，當中 ' + paired.length + ' 個填有前後數據。已記錄的 ' + pains.length + ' 個未解決痛點中，' + linked + ' 個已關聯案例。' : '目前沒有已提交的人才紀錄。提交資料後即可檢視行業分布、工具應用及成效數據。') +
+      '</p></section><div class="rv-kpis">' + stats.map(([n,t]) => '<div class="rv-stat"><span>' + t + '</span><strong>' + n + '</strong></div>').join('') + '</div>' +
+      '<section class="rv-box"><h2>樣本分布</h2><div class="rv-group" aria-label="分組維度">' + Object.entries(grouped).map(([k,t]) => '<button type="button" data-group="' + k + '" aria-pressed="' + (k === groupBy) + '">' + t + '</button>').join('') +
+      '</div>' + (groups.length ? '<div class="rv-tablewrap"><table class="rv-table"><thead><tr><th scope="col">' + grouped[groupBy] + '</th><th scope="col">人才數</th><th scope="col">案例數</th><th scope="col">痛點數</th></tr></thead><tbody>' +
+        groups.map(g => '<tr><td>' + esc(g.name) + '</td><td>' + g.people.size + '</td><td>' + g.cases.size + '</td><td>' + g.pains.size + '</td></tr>').join('') + '</tbody></table></div>' : '<div class="rv-empty">此範圍暫無可分組的資料。</div>') + '<p class="rv-notes">' + method + '</p></section>' +
+      '<section class="rv-box"><h2>成效數據摘錄</h2>' + (paired.length ? '<ul class="rv-mini">' + paired.map(({item,person},i) => '<li><button type="button" class="rv-link" data-entry="' + i + '">' + esc(item.title || '未命名案例') + '</button><small>' + esc([person.industry,item.metric,comparison(item)].filter(Boolean).join(' · ')) + '</small></li>').join('') + '</ul>' : '<p class="rv-sub">暫無同時填寫實施前、後數據的案例。</p>') +
+      '<p class="rv-notes">統計涵蓋本機已提交紀錄，含虛構演示樣本。成效由填表人提供；跨指標及單位分開列示。樣本代表性與成效驗證待後續研究。</p></section></div>';
+    view.querySelector('[data-export]').onclick = exportData;
+    view.querySelector('[data-industry]').onchange = event => {reportIndustry=event.target.value;report(view);};
+    view.querySelectorAll('[data-group]').forEach(btn => btn.onclick=()=>{groupBy=btn.dataset.group;report(view);});
+    attachEntryButtons(view,paired,'cases');
+  }
+
+  const formats = [
+    ['json','完整資料 · JSON','保留人才、案例、工具、痛點關係、授權及補充材料。'],
+    ['people','人才清單 · CSV','每人一列，包含聯絡資料、授權狀態、案例及痛點數量。'],
+    ['cases','實踐案例 · CSV','每案例一列，包含人才編號、工作流、衡量指標及工具來源。'],
+    ['pains','未解決痛點 · CSV','每個痛點一列，包含人才編號、關聯案例編號及描述。']
+  ];
+
+  function exportForm() {
+    return '<div class="rv-export"><p class="rv-download-note">僅供內部使用。下載的檔案可能包含個人聯絡資料及補充材料，請妥善保管。對外公開意願獨立記錄。</p><label class="rv-select">匯出範圍<select data-scope>' +
+      opts([['submitted','只匯出已提交紀錄'],['draft','只匯出草稿'],['all','全部紀錄（含草稿）']],'submitted') + '</select></label>' +
+      formats.map(([key,name,desc],i) => '<label class="rv-fmt"><input type="radio" name="rv-format" value="' + key + '"' + (i===0 ? ' checked' : '') + '><span><strong>' + name + '</strong><small>' + desc + '</small></span></label>').join('') +
+      '<div class="rv-footer"><span class="rv-download-note" data-size aria-live="polite"></span><button type="button" class="rv-main" data-download>' + icon('download',16) + '下載檔案</button></div></div>';
+  }
+
+  function csvCell(value) {
+    let v = String(value ?? '');
+    if (/^\s*[=+\-@]/.test(v) || /^[\t\r\n]/.test(v)) v = "'" + v;
+    return '"' + v.replaceAll('"','""') + '"';
+  }
+  const permission = flag => flag ? '同意' : '未同意';
+  function csv(records,format) {
+    let headers, rows;
+    if (format === 'people') {
+      headers = ['人才編號','狀態','姓名','公司','職位','聯絡方式','語言','主行業','副行業','細分領域','工作年資','AI 工作年資','同意入庫','研討會意願','同意對外公開','案例數','痛點數','建立時間','更新時間'];
+      rows = records.map(p => [p.id,statusText(p),p.name,p.company,p.job,p.contact,list(p.languages).join('、'),p.industry,p.secondaryIndustry,p.specialty,p.years,p.aiYears,permission(p.consents?.storage),permission(p.consents?.seminar),permission(p.consents?.public),list(p.cases).length,list(p.pains).length,p.createdAt,p.updatedAt]);
+    } else if (format === 'cases') {
+      headers = ['案例編號','人才編號','狀態','姓名','主行業','案例名稱','經營環節','場景','痛點','工作流','指標','實施前','實施後','單位','工具及來源','效果','剩餘問題','改造適配','自研產品化','下一步','角色與貢獻','補充材料名稱'];
+      rows = casesOf(records).map(({person:p,item:c}) => [c.id,p.id,statusText(p),p.name,p.industry,c.title,c.stage,c.scene,c.pain,c.workflow,c.metric,c.before,c.after,c.unit,showTools(c),c.effects,c.remaining,c.adaptation,c.product,c.next,c.role,list(c.materials).map(m => m.name).join('、')]);
+    } else {
+      headers = ['痛點編號','人才編號','狀態','姓名','主行業','痛點名稱','描述','關聯案例編號','關聯案例名稱'];
+      rows = painsOf(records).map(({person:p,item:i}) => [i.id,p.id,statusText(p),p.name,p.industry,i.title,i.description,i.caseId,caseFor(p,i)?.title]);
+    }
+    return '\uFEFF' + [headers,...rows].map(row => row.map(csvCell).join(',')).join('\r\n');
+  }
+
+  function attachExport(container) {
+    const scope = container.querySelector('[data-scope]');
+    const selected = () => allRecords().filter(p => scope.value === 'all' || p.status === scope.value);
+    const format = () => container.querySelector('input[name="rv-format"]:checked').value;
+    const download = container.querySelector('[data-download]');
+    const size = () => {
+      const records=selected(), cases=casesOf(records), pains=painsOf(records);
+      container.querySelector('[data-size]').textContent = records.length + ' 位人才 · ' + cases.length + ' 個案例 · ' + pains.length + ' 個痛點';
+      download.disabled = !(format() === 'cases' ? cases.length : format() === 'pains' ? pains.length : records.length);
+    };
+    container.querySelectorAll('input,select').forEach(el => el.onchange=size);
+    download.onclick = () => {
+      const records=selected(), type=format(), json=type==='json', now=new Date();
+      const payload = json ? JSON.stringify({schemaVersion:1,exportedAt:now.toISOString(),scope:scope.value,usage:'內部演示',records},null,2) : csv(records,type);
+      const objectURL=URL.createObjectURL(new Blob([payload],{type:json?'application/json;charset=utf-8':'text/csv;charset=utf-8'}));
+      const anchor=document.createElement('a');
+      anchor.download='AI人才庫-' + ({json:'完整資料',people:'人才清單',cases:'實踐案例',pains:'未解決痛點'}[type]) + '-' + now.toISOString().slice(0,10) + (json?'.json':'.csv');
+      anchor.href=objectURL;document.body.appendChild(anchor);anchor.click();anchor.remove();
+      setTimeout(()=>URL.revokeObjectURL(objectURL),30000); app().toast('已產生下載檔案');
+    };
+    size();
+  }
+
+  function exportData() {
+    styles();
+    const wrap=app().openModal('匯出結構化資料','<div class="rv-modal">' + exportForm() + '</div>');
+    attachExport(wrap);
+  }
+
+  function render(mode) {
+    styles();
+    const view=document.querySelector('#view');
+    if (!view) return;
+    if (mode === 'report') return report(view);
+    if (mode === 'export') {
+      view.innerHTML='<div class="rv">' + head(mode) + '<section class="rv-box">' + exportForm() + '</section></div>';
+      attachExport(view); return;
+    }
+    query=blankQuery(); collection(view,mode === 'pains' ? 'pains' : 'cases');
+  }
+  window.Reports={render,exportData};
+})();
+</script><script>(() => {
+'use strict';
+const $=id=>document.getElementById(id);
+const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paths={
+ home:'<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',
+ people:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/>',
+ cases:'<path d="M3 8h18v11H3zm3 0V5h5l2 3"/><path d="M3 12h18"/>',
+ pains:'<path d="M21 13.2a3 3 0 0 1-3 3H9L4 21v-4.8a2 2 0 0 1-2-2V6a3 3 0 0 1 3-3h13a3 3 0 0 1 3 3Z"/><path d="M7 8h9m-9 4h6"/>',
+ report:'<path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8 17v-3m4 3v-5m4 5v-7"/>',
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
+ menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',panel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.1-2.5 4M12 17h.01"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
+ x:'<path d="m6 6 12 12M18 6 6 18"/>',plus:'<path d="M12 5v14M5 12h14"/>',
+ arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',chev:'<path d="m9 5 7 7-7 7"/>',
+ layers:'<path d="m3 8 9-5 9 5-9 5zm0 5 9 5 9-5m-18 5 9 5 9-5"/>',
+ factory:'<path d="M3 21V9l6 4V8l6 5V4h4l2 17zM7 17h1m4 0h1m4 0h1"/>',
+ bars:'<path d="M4 4v16h17M8 15h10M8 11h7M8 7h11"/>',
+ search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',edit:'<path d="m4 16 12-12 4 4L8 20l-5 1z"/>',
+ book:'<path d="M3 4h6a4 4 0 0 1 3 2 4 4 0 0 1 3-2h6v15h-6a4 4 0 0 0-3 2 4 4 0 0 0-3-2H3zM12 6v15"/>',
+ database:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>'
+};
+const icon=(name,size=18)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.book)+'</svg>';
+const pages={home:'工作台總覽',people:'人才名錄',cases:'最佳實踐',pains:'未解決痛點',report:'行業報告',export:'資料匯出'};
+const key='fieldnotes.talent.records.v1';
+let dataset,storageError='',view='home',search='',industry='',status='',timer,restoreFocus,observer;
+const clone=value=>JSON.parse(JSON.stringify(value));
+function read(){
+ const raw=localStorage.getItem(key);
+ if(raw===null)return clone(window.SAMPLES);
+ const entries=JSON.parse(raw);
+ if(!Array.isArray(entries)||entries.some(r=>!r||typeof r.id!=='string'||!Array.isArray(r.cases)||!Array.isArray(r.pains)))throw Error();
+ return entries;
+}
+function refresh(){try{dataset=read();storageError='';}catch{dataset??=[];storageError='無法讀取本機資料。請檢查瀏覽器儲存權限，或改用其他瀏覽器開啟。';}}
+refresh();
+function save(r){const fresh=read(), i=fresh.findIndex(x=>x.id===r.id);if(i<0)fresh.unshift(r);else fresh[i]=r;localStorage.setItem(key,JSON.stringify(fresh));dataset=fresh;storageError='';return true;}
+function toast(t){const el=$('toast');el.textContent=t;el.dataset.visible=true;clearTimeout(timer);timer=setTimeout(()=>el.dataset.visible=false,3100);}
+function openModal(title,html){const d=$('modal');if(!d.open)restoreFocus=document.activeElement;$('modalTitle').textContent=title;$('modalBody').innerHTML=html;if(!d.open)d.showModal();d.scrollTop=0;return $('modalBody');}
+function close(){if(window.Intake?.hasUnsavedChanges()&&!confirm('捨棄尚未儲存的修改？'))return false;$('modal').close();$('modalBody').replaceChildren();if(restoreFocus?.isConnected)restoreFocus.focus();return true;}
+function go(name){if(!Object.hasOwn(pages,name))return;if($('modal').open&&!close())return;
+ if(location.hash!=='#'+name)location.hash=name;else route();}
+function route(){const hash=location.hash.slice(1);view=Object.hasOwn(pages,hash)?hash:'home';document.querySelector('.layout').classList.remove('nav-open');$('menubtn').setAttribute('aria-expanded','false');render();window.scrollTo(0,0);}
+function navigation(){
+ const group=(label,items)=>'<div class="navgroup"><div class="navlabel">'+label+'</div>'+items.map(k=>'<a class="navlink '+(k===view?'active':'')+'" href="#'+k+'" '+(k===view?'aria-current="page"':'')+'>'+icon(k==='export'?'download':k,18)+'<span>'+pages[k]+'</span>'+(k==='people'?'<small class="nav-count">'+dataset.length+'</small>':'')+'</a>').join('')+'</div>';
+ $('nav').innerHTML=group('工作區',['home','people','cases','pains'])+group('分析與輸出',['report','export']);$('currentPage').textContent=pages[view];document.title=pages[view]+' · 實踐誌';
+}
+const sorted=()=>[...dataset].sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)));
+const totals=(arr,field)=>arr.reduce((n,r)=>n+(r[field]||[]).length,0);
+function industries(){
+ const m=new Map();for(const r of dataset){if(r.industry?.trim()){const k=r.industry.trim();m.set(k,(m.get(k)||0)+1);}}
+ return [...m].sort((a,b)=>b[1]-a[1]);
+}
+const hues=['tone0','tone1','tone3','tone2'];
+const avatar=r=>'<span class="avatar '+hues[Math.max(0,window.SAMPLES.findIndex(x=>x.id===r.id))%4]+'">'+e(Array.from(r.name||'？')[0])+'</span>';
+const badge=r=>'<span class="status '+(r.status==='submitted'?'submitted':'draft')+'">'+(r.status==='submitted'?'已提交':'草稿')+'</span>';
+function table(records,compact=false){
+ if(!records.length)return '<p class="empty">沒有符合條件的人才紀錄。</p>';
+ return '<div class="table-wrap"><table class="people-table"><thead><tr><th>人才 / 職位</th><th>主行業</th><th '+(compact?'class="dash-count"':'')+'>案例數</th>'+(!compact?'<th>AI 年資</th><th>最近更新</th>':'')+'<th>狀態</th></tr></thead><tbody>'+
+ records.map(r=>'<tr><td><button type="button" data-record="'+e(r.id)+'" class="person-link">'+avatar(r)+'<span><b>'+e(r.name||'未命名草稿')+'</b><small>'+e(r.job||r.company||'職位未填')+'</small></span></button></td><td><span class="industry-tag">'+e(r.industry||'未填寫')+'</span></td><td class="table-count '+(compact?'dash-count':'')+'">'+r.cases.length+'</td>'+(!compact?'<td>'+e(r.aiYears!==''&&r.aiYears!=null?r.aiYears+' 年':'—')+'</td><td class="mono">'+e((r.updatedAt||'').slice(0,10))+'</td>':'')+'<td>'+badge(r)+'</td></tr>').join('')+'</tbody></table></div>';
+}
+function dashboard(){
+ const ind=industries(), c=totals(dataset,'cases'),p=totals(dataset,'pains'),d=dataset.filter(r=>r.status==='draft').length;
+ const stats=[['人才紀錄',dataset.length,'people','people',dataset.length-d+' 位已提交 · '+d+' 位草稿'],['最佳實踐',c,'layers','cases','已連結人才的案例'],['未解決痛點',p,'pains','pains','獨立或關聯案例的問題'],['涵蓋主行業',ind.length,'factory','report','依人才主要行業統計']];
+ const colors=['#db9072','#7d97a4','#88a697','#a19cb2','#c3b18b'];
+ $('view').innerHTML='<section class="hero"><div class="hero-copy"><div class="hero-label"><span class="rule"></span>AI TALENT ATLAS</div><h1>人才採集工作台</h1><p>記錄行業專家的 AI 實踐、工具與待解痛點。</p><div class="actions"><button class="btn btn-primary" data-new>'+icon('plus',16)+'新增人才紀錄</button><button class="btn btn-ghost" data-go="report">'+icon('report',15)+'查看行業報告</button></div></div><div class="terrain" aria-hidden="true"><canvas id="terrain"></canvas></div></section>'+
+ '<section class="stats" aria-label="本機資料總數，含草稿">'+stats.map(([label,n,ic,pg,note],i)=>'<button class="stat" data-stat="'+pg+'"><div><span class="stat-label">'+label+'</span><strong>'+n+'</strong></div><span class="stat-ico tone'+i+'">'+icon(ic,18)+'</span><small class="stat-note">'+e(note)+'</small></button>').join('')+'</section>'+
+ '<div class="dashboard-grid"><section class="panel"><div class="panel-head"><h2 class="heading">'+icon('clock',18)+'近期人才紀錄</h2><button class="text-link" data-go="people">查看全部 '+icon('arrow',15)+'</button></div>'+table(sorted().slice(0,5),true)+'<div class="recent-footer">'+icon('clock',13)+'依最近更新排列 · 顯示 '+Math.min(5,dataset.length)+' 筆</div></section>'+
+ '<section class="panel industry"><div class="panel-head"><h2 class="heading">'+icon('bars',18)+'行業分布</h2><span class="industry-tag">主行業</span></div><div class="chart-body"><div class="chart-sub"><span>行業</span><span>人才數</span></div>'+ind.slice(0,5).map(([k,n],i)=>'<button class="chart-row" data-industry="'+e(k)+'"><span class="chart-label">'+e(k)+'</span><span class="chart-count">'+n+' 位</span><span class="bar-track"><i style="width:'+Math.round(100*n/(ind[0]?.[1]||1))+'%;background:'+colors[i%5]+'"></i></span></button>').join('')+(!ind.length?'<p class="empty">尚無主行業資料</p>':'')+'</div><div class="chart-footer"><span>'+icon('people',14)+'含草稿紀錄</span><button class="text-link" data-go="report">開啟報告 '+icon('arrow',14)+'</button></div></section></div>'+
+ '<footer class="dash-foot"><span>'+icon('database',14)+'內建紀錄均為虛構示例，新增資料僅存於目前瀏覽器。</span><button data-action="about" class="text-link">原型範圍 '+icon('chev',12)+'</button></footer>';
+ drawTerrain();
+}
+function catalog(){
+ const vals=industries().map(x=>x[0]);
+ $('view').innerHTML='<div class="catalog-header"><div><h1>人才名錄</h1><p>查閱專家背景、實踐案例與入庫授權。</p></div><button class="btn btn-primary" data-new>'+icon('plus',16)+'新增人才紀錄</button></div>'+
+ '<div class="filters"><label class="searchbox">'+icon('search',16)+'<input id="q" aria-label="搜尋人才" placeholder="搜尋姓名、公司、職位或細分領域" value="'+e(search)+'"></label><select id="ifilter" aria-label="主行業篩選"><option value="">全部主行業</option>'+vals.map(v=>'<option '+(industry===v?'selected':'')+'>'+e(v)+'</option>').join('')+'</select><select id="sfilter" aria-label="提交狀態"><option value="">全部狀態</option><option value="submitted">已提交</option><option value="draft">草稿</option></select><span class="result-total" id="total"></span></div><section class="panel" id="list"></section>';
+ $('sfilter').value=status;function rows(){const q=search.trim().toLowerCase();const rows=sorted().filter(r=>(!industry||r.industry===industry)&&(!status||r.status===status)&&(!q||[r.name,r.company,r.job,r.specialty,r.industry,r.secondaryIndustry].join(' ').toLowerCase().includes(q)));$('list').innerHTML=table(rows);$('total').textContent=rows.length+' 筆人才紀錄';}
+ $('q').oninput=ev=>{search=ev.target.value;rows();};$('ifilter').onchange=ev=>{industry=ev.target.value;rows();};$('sfilter').onchange=ev=>{status=ev.target.value;rows();};rows();
+}
+function dl(fields){return '<dl>'+fields.map(([k,v])=>'<dt>'+e(k)+'</dt><dd>'+e(v!==''&&v!=null?v:'—')+'</dd>').join('')+'</dl>';}
+function materials(files=[]){return files.map(m=>{if(/^data:image\/(?:png|jpeg|gif|webp);base64,[a-z0-9+/=]+$/i.test(m.url))return '<img class="material-img" src="'+e(m.url)+'" alt="'+e(m.name)+'">';if(/^https?:\/\//i.test(m.url))return '<a class="material-link" href="'+e(m.url)+'" rel="noopener noreferrer" target="_blank">'+e(m.name||m.url)+'</a>';return '<span>'+e(m.name)+'</span>';}).join(' ');}
+function openRecord(id){const r=dataset.find(v=>v.id===id);if(!r)return;
+ openModal('人才詳情','<article class="detail"><div class="detail-identity">'+avatar(r)+'<div><h3>'+e(r.name||'未命名草稿')+'</h3><span class="detail-muted">'+e([r.company,r.job].filter(Boolean).join(' · '))+'</span></div><div class="actions">'+badge(r)+'<button class="btn btn-primary" data-edit="'+e(id)+'">'+icon('edit',14)+'編輯紀錄</button></div></div>'+
+ dl([['聯繫方式',r.contact],['語言',(r.languages||[]).join('、')],['主／副行業',[r.industry,r.secondaryIndustry].filter(Boolean).join(' ／ ')],['細分領域',r.specialty],['工作 / AI 年資',[r.years,r.aiYears].map(n=>n!==''&&n!=null?n+' 年':'—').join(' / ')],['授權選擇',['入庫','研討會聯絡','對外公開'].map((l,i)=>l+' '+(r.consents?.[['storage','seminar','public'][i]]?'同意':'未授權')).join(' · ')],['資料來源',r.isDemo?'虛構演示初始紀錄':'本機填寫']])+
+ '<section><h3>最佳實踐 · '+r.cases.length+'</h3>'+r.cases.map(c=>'<details><summary>'+e(c.title||'未命名案例')+'</summary>'+dl([['經營環節',c.stage],['操作場景',c.scene],['原有痛點',c.pain],['解決工作流',c.workflow],['前後比較',[c.metric,[c.before,c.after].map(v=>v??'—').join(' → '),c.unit].filter(Boolean).join(' ')],['工具與來源',(c.tools||[]).map(t=>t.name+'（'+t.source+'）').join('、')],['效果',c.effects],['剩餘問題',c.remaining],['改造適配',c.adaptation],['自研產品化',c.product],['下一步',c.next],['本人貢獻',c.role]])+materials(c.materials)+'</details>').join('')+'</section>'+
+ '<section><h3>未解決痛點 · '+r.pains.length+'</h3>'+r.pains.map(p=>'<details><summary>'+e(p.title||'未命名痛點')+'</summary>'+dl([['說明',p.description],['關聯案例',r.cases.find(c=>c.id===p.caseId)?.title||'獨立痛點']])+'</details>').join('')+'</section></article>');
+}
+function about(){openModal('原型說明','<article class="detail about"><h3>資料存在哪裡？</h3><p>這是本機採集演示。草稿及提交資料儲存在目前瀏覽器，清除網站資料會移除紀錄。請使用虛構或已獲授權的資料測試。</p><h3>入庫、活動與公開授權</h3><p>提交需要同意入庫。研討會聯絡與對外公開分別選填。公開意願只記為欄位，發佈、聯絡及第三方共享流程尚待建立。</p><h3>後端與研究報告</h3><p>集中式資料庫、登入權限、跨裝置同步與附件伺服器尚未接入。報告按本機已提交紀錄即時計算；內建案例及前後數據皆為虛構示例。</p><h3>仍待決定</h3><p>證書評級、真實性審核、二次訪談及商業化收費仍待確定。</p></article>');}
+function render(){if(observer)observer.disconnect();navigation();if(view==='home')dashboard();else if(view==='people')catalog();else window.Reports.render(view);
+ if(storageError){const p=document.createElement('p');p.className='it-alert';p.setAttribute('role','alert');p.textContent=storageError;$('view').prepend(p);}}
+function drawTerrain(){
+ const canvas=$('terrain');if(!canvas)return;
+ function draw(){const box=canvas.getBoundingClientRect(),w=box.width,h=box.height;if(!w||!h)return;const res=Math.min(devicePixelRatio||1,2);canvas.width=w*res;canvas.height=h*res;const ctx=canvas.getContext('2d');ctx.scale(res,res);
+ ctx.fillStyle='#24354a';ctx.fillRect(0,0,w,h);ctx.strokeStyle='rgba(156,179,191,.105)';ctx.lineWidth=.65;for(let x=0;x<w;x+=24){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}for(let y=12;y<h;y+=24){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+ const height=(x,y)=>.88*Math.exp(-((x-.55)**2/.85+(y-.1)**2/.53))+.58*Math.exp(-((x+.85)**2/.5+(y+.17)**2/.38))+.31*Math.exp(-((x-1.32)**2/.45+(y+.85)**2/.52))+.12*Math.sin(2.8*x+1.7*y)*Math.exp(-(x*x+y*y)/3);
+ const project=(x,y)=>[w*.54+(x*.8-y*.65)*w*.205,h*.76+(x*.30+y*.48)*h*.24-height(x,y)*h*.71];
+ const mark=(x,y,c)=>{const [px,py]=project(x,y);ctx.strokeStyle=c;ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(px,py-2);ctx.lineTo(px,py-18);ctx.lineTo(px+7,py-23);ctx.lineTo(px+21,py-23);ctx.stroke();ctx.beginPath();ctx.arc(px,py,3,0,Math.PI*2);ctx.fillStyle='#f4b398';ctx.fill();ctx.beginPath();ctx.arc(px,py,5.8,0,Math.PI*2);ctx.stroke();};
+ const n=36,span=4;for(let j=0;j<=n;j++){ctx.beginPath();for(let i=0;i<=n;i++){const [x,y]=project(-2+span*i/n,-2+span*j/n);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);}ctx.strokeStyle=j%4===0?'rgba(166,190,203,.74)':'rgba(153,176,192,.50)';ctx.lineWidth=j%4===0?1:.77;ctx.stroke();}
+ for(let i=0;i<=n;i++){ctx.beginPath();for(let j=0;j<=n;j++){const [x,y]=project(-2+span*i/n,-2+span*j/n);if(j)ctx.lineTo(x,y);else ctx.moveTo(x,y);}ctx.strokeStyle='rgba(144,168,187,.52)';ctx.lineWidth=.7;ctx.stroke();}
+ mark(.58,.1,'#e7aa8d');mark(-1.0,-.15,'#d69f85');mark(1.2,.75,'#d6a489');
+ }
+ draw();observer=new ResizeObserver(draw);observer.observe(canvas.parentElement);
+}
+window.App={records:()=>dataset,save,uid:()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2),escape:e,close,toast,openModal,rerender:render,openRecord,go,icon};
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon,17));
+document.addEventListener('click',ev=>{const el=ev.target.closest('button,a');if(!el)return;
+ if(el.hasAttribute('data-new'))Intake.newRecord();
+ else if(el.dataset.record)openRecord(el.dataset.record);
+ else if(el.dataset.edit)Intake.open(el.dataset.edit);
+ else if(el.dataset.action==='about')about();
+ else if(el.dataset.industry){industry=el.dataset.industry;search='';status='';go('people');}
+ else if(el.dataset.go||el.dataset.stat){if((el.dataset.go||el.dataset.stat)==='people'){industry='';search='';status='';}go(el.dataset.go||el.dataset.stat);}
+});
+$('closeDialog').onclick=close;$('modal').addEventListener('cancel',ev=>{ev.preventDefault();close();});$('modal').addEventListener('click',ev=>{if(ev.target===$('modal')){const b=ev.target.getBoundingClientRect();if(ev.clientX<b.left||ev.clientX>b.right||ev.clientY<b.top||ev.clientY>b.bottom)close();}});
+$('menubtn').onclick=()=>{const b=document.querySelector('.layout').classList.toggle('nav-open');$('menubtn').setAttribute('aria-expanded',String(b));};$('scrim').onclick=$('menubtn').onclick;
+window.addEventListener('hashchange',route);window.addEventListener('storage',ev=>{if(!ev.key||ev.key===key){refresh();render();}});window.addEventListener('beforeunload',ev=>{if(window.Intake?.hasUnsavedChanges()){ev.preventDefault();ev.returnValue='';}});route();
+})();
+</script>
+</body></html>
